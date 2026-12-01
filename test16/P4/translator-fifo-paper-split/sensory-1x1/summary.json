@@ -1,0 +1,232 @@
+{
+  "training": {
+    "signature": "bbafe1a0730eb39c3d38864bd207f9270660b077447e08ae711854343388ad28",
+    "checkpoint_sha256": "5e9a0738fbd21749c4c60d7fc3e595886bd7a1def56af57693c78129bd6d5efb",
+    "parameters": 65792,
+    "ridge": 0.001,
+    "partitions": {
+      "LVOSv2": {
+        "videos": 420,
+        "sites": 307712,
+        "object_times": 1202
+      },
+      "MOSEv2": {
+        "videos": 2963,
+        "sites": 3262584,
+        "object_times": 12748
+      }
+    },
+    "train_video_weighted_r2": 0.4335183789763737
+  },
+  "checkpoint_sha256": "5e9a0738fbd21749c4c60d7fc3e595886bd7a1def56af57693c78129bd6d5efb",
+  "evaluation": {
+    "plan": "9646e5f7302730f311bb12ba800ba54e545022bfd6d17f0f6a7d8281344cb2df",
+    "program": "d336b4633f5df9d63bf5e7e4b2a2dd361f76aef95511ef5e233bee24ae1eef8a",
+    "kv": "471c3f9bc8de1f4f44e1e0611633fda9cdec755b4fa186b014d8ea411c2b087d",
+    "sensory": "5e9a0738fbd21749c4c60d7fc3e595886bd7a1def56af57693c78129bd6d5efb",
+    "module": "e2a1f3d0a1be6d7fd061d0932f2c32f8472e49e917739accfb6c31fb93139348"
+  },
+  "audit": {
+    "LVOSv2": {
+      "copy_hash_mismatch": 0,
+      "videos": 140,
+      "frames": 32887,
+      "objects": 238
+    },
+    "MOSEv2": {
+      "copy_hash_mismatch": 0,
+      "zero_hash_mismatch": 0,
+      "videos": 166,
+      "frames": 7835,
+      "objects": 335
+    }
+  },
+  "max_abs_control_jf_diff": {
+    "LVOSv2:copy:first": 0.0,
+    "LVOSv2:copy:suffix": 0.0,
+    "MOSEv2:copy:first": 0.0,
+    "MOSEv2:zero:first": 0.0,
+    "MOSEv2:copy:suffix": 0.0,
+    "MOSEv2:zero:suffix": 0.0
+  },
+  "bootstrap_seed": 20261201,
+  "bootstrap_videos": 10000,
+  "results": {
+    "MOSEv2": {
+      "first": {
+        "means": {
+          "copy": 58.082403914158164,
+          "zero": 63.684391796061064,
+          "learned": 70.49506279388376,
+          "small": 71.08777743388545,
+          "base": 71.36956969275815
+        },
+        "learned_minus": {
+          "copy": {
+            "delta": 12.412658879725592,
+            "low": 7.1787573164558856,
+            "high": 17.6618090713175,
+            "wins": 73,
+            "ties": 74,
+            "losses": 19
+          },
+          "zero": {
+            "delta": 6.810670997822697,
+            "low": 3.301635388693818,
+            "high": 10.620731745266319,
+            "wins": 63,
+            "ties": 84,
+            "losses": 19
+          },
+          "small": {
+            "delta": -0.5927146400016975,
+            "low": -2.1319298621291902,
+            "high": 1.118530482937592,
+            "wins": 39,
+            "ties": 89,
+            "losses": 38
+          },
+          "base": {
+            "delta": -0.8745068988743813,
+            "low": -4.202911874302463,
+            "high": 2.4781953056098223,
+            "wins": 35,
+            "ties": 83,
+            "losses": 48
+          }
+        }
+      },
+      "suffix": {
+        "means": {
+          "copy": 57.98270883752589,
+          "zero": 60.1333420328958,
+          "learned": 62.98236302938092,
+          "small": 63.63313524755594,
+          "base": 64.90615738960966
+        },
+        "learned_minus": {
+          "copy": {
+            "delta": 4.999654191855029,
+            "low": 2.0903579738663987,
+            "high": 8.119199303943857,
+            "wins": 86,
+            "ties": 47,
+            "losses": 33
+          },
+          "zero": {
+            "delta": 2.849020996485127,
+            "low": 1.0815303463202646,
+            "high": 5.073654708411084,
+            "wins": 75,
+            "ties": 52,
+            "losses": 39
+          },
+          "small": {
+            "delta": -0.6507722181750186,
+            "low": -2.24324037769597,
+            "high": 1.0271588134191163,
+            "wins": 58,
+            "ties": 55,
+            "losses": 53
+          },
+          "base": {
+            "delta": -1.9237943602287417,
+            "low": -4.160101669479505,
+            "high": 0.2261494725091568,
+            "wins": 41,
+            "ties": 52,
+            "losses": 73
+          }
+        }
+      }
+    },
+    "LVOSv2": {
+      "first": {
+        "means": {
+          "copy": 63.37998976685414,
+          "zero": 68.32755871779385,
+          "learned": 68.88311379848003,
+          "small": 69.0504766371272,
+          "base": 73.9572306026814
+        },
+        "learned_minus": {
+          "copy": {
+            "delta": 5.503124031625885,
+            "low": 1.650592014928035,
+            "high": 9.681914592384523,
+            "wins": 67,
+            "ties": 24,
+            "losses": 49
+          },
+          "zero": {
+            "delta": 0.5555550806861757,
+            "low": -2.293412106933038,
+            "high": 3.174239293860482,
+            "wins": 71,
+            "ties": 29,
+            "losses": 40
+          },
+          "small": {
+            "delta": -0.16736283864716853,
+            "low": -2.059923584058124,
+            "high": 1.568694618153378,
+            "wins": 57,
+            "ties": 31,
+            "losses": 52
+          },
+          "base": {
+            "delta": -5.074116804201371,
+            "low": -9.881502259125526,
+            "high": -0.33643150403897526,
+            "wins": 47,
+            "ties": 24,
+            "losses": 69
+          }
+        }
+      },
+      "suffix": {
+        "means": {
+          "copy": 62.35626753785704,
+          "zero": 65.31663811799443,
+          "learned": 65.23945688324241,
+          "small": 61.90032035491888,
+          "base": 68.39377769538187
+        },
+        "learned_minus": {
+          "copy": {
+            "delta": 2.883189345385376,
+            "low": 0.12996483039415427,
+            "high": 5.775960058730934,
+            "wins": 71,
+            "ties": 10,
+            "losses": 59
+          },
+          "zero": {
+            "delta": -0.07718123475202492,
+            "low": -2.092830745156066,
+            "high": 1.9552219139645133,
+            "wins": 59,
+            "ties": 12,
+            "losses": 69
+          },
+          "small": {
+            "delta": 3.339136528323529,
+            "low": 0.07670969809133994,
+            "high": 6.930541026419964,
+            "wins": 85,
+            "ties": 9,
+            "losses": 46
+          },
+          "base": {
+            "delta": -3.1543208121394577,
+            "low": -7.297090845397885,
+            "high": 1.0353934847134003,
+            "wins": 49,
+            "ties": 8,
+            "losses": 83
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,24 @@
 # test16 · Cutie-small → Cutie-base 메모리 전환 실험
 
-영상 객체 분할 도중 Cutie-small에서 Cutie-base로 전환할 때, 과거 RGB를 다시 처리하지 않고 추적을 이어갈 수 있는지 실험했다. 같은 모델은 메모리를 복원해 추론을 재개했다. 다른 모델로 전환할 때는 Small의 메모리를 그대로 복사하면 정확도가 크게 떨어졌고, 메모리 키·shrinkage·객체별 값을 변환하는 학습 모델(Translator v1)이 DAVIS 초반 전환에서 손실의 상당 부분을 회복했다. 이 조건에서 Small을 계속 실행하는 것과 비교한 품질 이득은 확인되지 않았다. [P6 평가](P6/DAVIS_t5_평가.md) · [전체 재점검](점검/Cutie_실험_재점검.md)
+Cutie-small의 추적 상태를 변환해 과거 RGB를 재생하지 않고 Cutie-base로 전환했다. 최신 모델은 FIFO 메모리의 주소·객체별 값과 객체의 공간 상태(sensory)를 변환한다. [전체 결과 보고서](Cutie_전체_결과.md) · [연구 한계와 보완 결과](점검/Cutie_전환_연구의_한계.md)
 
-## P6 최종 평가
+## 최신 가중치로 실시한 보류·외부 평가
+
+영상 중간에 한 번 전환한 뒤 끝까지의 영상 균등 J&F다. 아래 세 분할에는 MOSEv2 보류 183편 중 학습·개발 자료와 동일한 RGB 파일이 검출된 57편을 제외한 결과를 사용했다. 원래 보류 183편 전체 결과도 함께 보관했다. PUMaVOS와 VOST에서는 동일 파일이 검출되지 않았다. [평가 보고서 및 신뢰구간](P4/translator-fifo-paper-split/heldout-fifo/결과.md) · [중복 감사](P4/translator-fifo-paper-split/heldout-fifo/all_frame_audit.json)
+
+| 분할 | 영상 수 | 학습형 전환 J&F | sensory 0 초기화 대비 | Small 단독 대비 |
+|---|---:|---:|---:|---:|
+| MOSEv2 중복 미검출 | 126 | 62.32 | +2.68 | −1.61 |
+| PUMaVOS | 24 | 51.01 | +4.91 | −11.65 |
+| VOST val | 70 | 35.96 | +2.97 | +1.69 |
+
+학습형은 세 분할에서 0 초기화를 앞섰다. 반면 PUMaVOS에서는 Small을 계속 실행했을 때보다 평균 11.65점 낮았고, 24편 중 9편에서 10점 이상 하락했다. 별도로 사전 선정한 분할당 8편에서 학습형의 첫 출력 지연 중앙값은 MOSEv2 24.11 ms, PUMaVOS 26.41 ms, VOST 21.05 ms였다. [영상별 품질](P4/translator-fifo-paper-split/heldout-fifo/per_case.csv) · [방법별 실행 비용](P4/translator-fifo-paper-split/heldout-fifo/cost_per_video.csv)
+
+- 학회 논문 분할의 학습 3,383편·개발 검증 306편과 40/64 epoch 비교는 [학습 설정](P4/translator-fifo-paper-split/README.md)과 [원본 Cutie 비교](P4/translator-fifo-paper-split/full_validation/baselines/결과.md)에 정리했다.
+- 전환 직후의 품질 저하를 상태별로 확인하고, Small sensory만 입력으로 받는 1×1 변환기를 학습했다. [원인 분석](P4/translator-fifo-paper-split/full_validation/mose_state_diagnosis/결과.md) · [sensory 학습·검증](P4/translator-fifo-paper-split/sensory-1x1/결과.md)
+- 최신 전환에 사용하는 두 가중치와 평가 재현 자료를 함께 제공한다. [주소·값 가중치](P4/translator-fifo-paper-split/best.pt) · [sensory 가중치](P4/translator-fifo-paper-split/sensory-1x1/sensory.pt) · [보류 평가 프로토콜](P4/translator-fifo-paper-split/heldout-fifo/프로토콜.md) · [평가 코드](P4/translator-fifo-paper-split/heldout-fifo/evaluate.py)
+
+## DAVIS 학습 변환기 v1의 P6 평가
 
 고정된 Translator를 기존 Cutie 전환 실험에서 사용하지 않은 LVOSv2·M3VOS 각 20편에 적용했다. 영상의 25%·50%·75%에서 전환한 120개 조건 모두에서 Translator의 과거 RGB 추가 읽기는 0회였다. 아래 수치는 전환 이후의 영상 균등 평균 J&F다.
 
@@ -57,6 +73,14 @@ Translator − Small 단독은 영상 균등 평균에서 +0.09점이었고, 같
 shasum -a 256 -c MANIFEST.sha256
 python3 -B P6/compare_davis.py
 python3 -B P6/check_repeats.py
+```
+
+최신 보류·외부 평가의 325개 품질 결과와 24편의 반복 시간 측정도 저장된 원자료에서 다시 집계할 수 있다. 아래 스크립트는 Python과 NumPy를 사용하며, 체크포인트와 평가 계획의 해시, 품질 실행과 시간 측정의 첫·마지막 예측 해시를 확인한다.
+
+```bash
+raw=P4/translator-fifo-paper-split/heldout-fifo/raw
+tar -xzf "$raw/frames.tar.gz" -C "$raw"
+python3 -B P4/translator-fifo-paper-split/heldout-fifo/report.py
 ```
 
 P3 대규모 원자료는 데이터 분할당 tar.gz 하나다. 예를 들어 아래 명령을 실행하면 `results/d17-val/<영상>/t<컷>/` 아래에 방법별 JSON이 생성된다. 복원·전체 재생 일치는 이 JSON의 `frames[].label_hash`로 대조할 수 있다. 각 `tables/audit.json`에는 완결 건수·부분 완료 목록·파일럿 재현 기록이 있다.

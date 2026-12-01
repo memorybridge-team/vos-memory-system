@@ -1,0 +1,34 @@
+{
+  "signature": "46c64ba86375861da910e704305675e60df04900c05d39c31333fc94dcf2f7b8",
+  "manifest_sha256": "824eae29279b802a2d4674d99923c1ccfabeb68b0f4e43067be0cdfbe235a4a5",
+  "epochs": 40,
+  "seed": 7,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "gradient_clip": 5,
+  "batch_per_gpu": 512,
+  "world_size": 2,
+  "partitions": {
+    "train": {
+      "MOSEv2": {
+        "videos": 2963,
+        "pairs": 8180480
+      },
+      "LVOSv2": {
+        "videos": 420,
+        "pairs": 3971712
+      }
+    },
+    "validation": {
+      "MOSEv2": {
+        "videos": 166,
+        "pairs": 437376
+      },
+      "LVOSv2": {
+        "videos": 140,
+        "pairs": 1905920
+      }
+    }
+  }
+}
