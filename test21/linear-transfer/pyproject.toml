@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linear-transfer"
+version = "0.1.0"
+description = "Streaming affine regression for SAM2.1 memory state pairs"
+requires-python = ">=3.10"
+dependencies = ["torch==2.13.0", "numpy==2.2.6", "Pillow==12.3.0"]
+
+[project.scripts]
+linear-transfer = "linear_transfer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

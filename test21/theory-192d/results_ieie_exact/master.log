@@ -1,0 +1,35 @@
+=== [Stage 1] fit-rollout Fri Dec 11 10:09:21 AM KST 2026 ===
+  [val] 1707/1707 cases (25311 valid records) in 437.6s
+Total valid rollout records: train=294793, val=25311
+  S->B+ rollout fit -> W_mem_rollout alpha=0.0 val_mean_R2=0.7778 (norm=74.1) | W_ptr alpha=1e-06 val_mean_R2=0.4248 (norm=210.9)
+  S->L rollout fit -> W_mem_rollout alpha=0.0 val_mean_R2=0.6758 (norm=176.0) | W_ptr alpha=1e-08 val_mean_R2=0.3869 (norm=282.0)
+Saved rollout_mappers.pt in 437.7s
+=== [Stage 2] extract-gram (2 GPUs parallel) Fri Dec 11 10:16:42 AM KST 2026 ===
+==> stage2_gram0.log <==
+  [Shard 0] 3250/3433 frames (9.3 f/s, ETA 0.3m)
+  [Shard 0] 3433/3433 frames (9.4 f/s, ETA 0.0m)
+[Shard 0] Saved /workspace/exp-ieie-exact-192d-20261211/gram_shard0.pt in 6.1m
+
+==> stage2_gram1.log <==
+  [Shard 1] 3250/3432 frames (8.5 f/s, ETA 0.4m)
+  [Shard 1] 3432/3432 frames (8.6 f/s, ETA 0.0m)
+[Shard 1] Saved /workspace/exp-ieie-exact-192d-20261211/gram_shard1.pt in 6.7m
+=== [Stage 3] solve + offline R2 Fri Dec 11 10:23:25 AM KST 2026 ===
+Merged TF Grams: train=25,755,648 tokens (6288 frames), val_mose=1,220,608, val_lvos=1,142,784
+  S->B+ TF mem  : alpha=0.0    val_mean_R2=0.7889 (norm=70.0)
+  S->B+ TF null : alpha=0.0    val_mean_R2=0.8061 (norm=111.0)
+  S->B+ TF fuser: alpha=0.0    val_mean_R2=0.8156 (norm=96.9)
+  S->B+ TF pix  : alpha=0.0    val_mean_R2=0.7350 (norm=15.0)
+  S->L TF mem  : alpha=0.0    val_mean_R2=0.6853 (norm=165.7)
+  S->L TF null : alpha=0.0    val_mean_R2=0.7188 (norm=230.8)
+  S->L TF fuser: alpha=0.0    val_mean_R2=0.7320 (norm=226.9)
+  S->L TF pix  : alpha=1e-06  val_mean_R2=0.6158 (norm=105.3)
+  TEST S->B+ [pumavos] R^2: direct=-2.5389 | 64D_roll=0.7785 | 64D_tf=0.7815 | Null192=0.7998 | Fuser256=0.8101 (Δ=+0.0286) | Pix256->ME=0.8200
+  TEST S->L [pumavos] R^2: direct=-1.0891 | 64D_roll=0.6678 | 64D_tf=0.6712 | Null192=0.7084 | Fuser256=0.7230 (Δ=+0.0518) | Pix256->ME=0.7331
+  TEST S->B+ [vost   ] R^2: direct=-2.2097 | 64D_roll=0.8012 | 64D_tf=0.8020 | Null192=0.8179 | Fuser256=0.8265 (Δ=+0.0245) | Pix256->ME=0.8335
+  TEST S->L [vost   ] R^2: direct=-0.9600 | 64D_roll=0.6965 | 64D_tf=0.6997 | Null192=0.7309 | Fuser256=0.7434 (Δ=+0.0437) | Pix256->ME=0.7515
+Saved mappers_ieie_exact.pt & offline_r2_exact.json in 135.8s
+=== [Stage 4] benchmark-cost: Switch Time & Additional GPU Memory (2 GPUs parallel) Fri Dec 11 10:25:42 AM KST 2026 ===
+--- Cost done Fri Dec 11 10:30:01 AM KST 2026 ---
+=== [Stage 5] Full J&F eval on PUMaVOS + VOST (2 GPUs parallel) Fri Dec 11 10:30:01 AM KST 2026 ===
+=== ALL_STAGES_DONE Fri Dec 11 12:46:21 PM KST 2026 ===

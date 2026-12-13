@@ -1,0 +1,104 @@
+{
+ "created": "2026-11-13T02:32:51+09:00",
+ "rule": {
+  "min_records": 100,
+  "scale_min": 0.75,
+  "scale_max": 1.25,
+  "cosine_min": 0.9
+ },
+ "split": "fit (hash order)",
+ "cases": 2000,
+ "videos": 1347,
+ "agreement": {
+  "cond": {
+   "neither": 1425,
+   "base_only": 547,
+   "small_only": 16,
+   "both": 12,
+   "records": 2000
+  },
+  "rest": {
+   "neither": 20148,
+   "base_only": 378,
+   "small_only": 312,
+   "both": 5651,
+   "records": 26489
+  }
+ },
+ "embedding": {
+  "S": {
+   "cond": {
+    "flagged": 28,
+    "unflagged": 1972,
+    "scale": 0.004704675749667696,
+    "cosine": 0.012219250823322597,
+    "projection_flagged": [
+     0.2093224605457913,
+     0.033306791931099984
+    ],
+    "projection_unflagged": [
+     0.20461778479612333,
+     0.036407209719645096
+    ],
+    "delta_norm": 0.640493504699812,
+    "embedding_norm": 1.6635260751367933
+   },
+   "rest": {
+    "flagged": 5963,
+    "unflagged": 20526,
+    "scale": 1.0334466644770433,
+    "cosine": 0.9016463050301037,
+    "projection_flagged": [
+     1.2373810506002867,
+     0.025904949329367818
+    ],
+    "projection_unflagged": [
+     0.20393438612324208,
+     0.03519458978497135
+    ],
+    "delta_norm": 1.9066960780849735,
+    "embedding_norm": 1.6635260751367933
+   }
+  },
+  "B": {
+   "cond": {
+    "flagged": 559,
+    "unflagged": 1441,
+    "scale": -0.002383971852138436,
+    "cosine": -0.007035295744574136,
+    "projection_flagged": [
+     0.18668667158198937,
+     0.028503242939530108
+    ],
+    "projection_unflagged": [
+     0.18907064343412824,
+     0.02872058224133188
+    ],
+    "delta_norm": 0.5145944620931258,
+    "embedding_norm": 1.5186103082961038
+   },
+   "rest": {
+    "flagged": 6029,
+    "unflagged": 20460,
+    "scale": 1.0037105333919243,
+    "cosine": 0.9359866379598905,
+    "projection_flagged": [
+     1.1944234983877564,
+     0.030418293737493
+    ],
+    "projection_unflagged": [
+     0.19071296499583262,
+     0.027983652618495912
+    ],
+    "delta_norm": 1.628490301823812,
+    "embedding_norm": 1.5186103082961038
+   }
+  }
+ },
+ "decisions": {
+  "S_cond": false,
+  "S_rest": true,
+  "B_cond": false,
+  "B_rest": true
+ }
+}

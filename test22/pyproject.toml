@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vos-memory-translator-nonlinear"
+version = "0.1.0"
+description = "SAM 2.1 Small to Base+ nonlinear temporal-memory handoff research"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "Pillow>=9.4",
+  "torch>=2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Official DAVIS J/F functions (vendored davis2017/metrics.py @ ac7c43f) need cv2 and skimage.
+eval = [
+  "opencv-python-headless==4.11.0.86",
+  "scikit-image==0.25.2; python_version < '3.11'",
+  "scikit-image==0.26.0; python_version >= '3.11'",
+]
+
+[project.scripts]
+cmmt-state-training = "vos_memory_inspector.state_training.cli:main"
+cmmt-synthetic-experiment = "vos_memory_inspector.cli:synthetic_experiment_main"
+cmmt-paired-experiment = "vos_memory_inspector.cli:paired_experiment_main"
+sam2-roundtrip-smoke = "vos_memory_inspector.cli:roundtrip_main"
+sam2-prompt-timeline-roundtrip = "vos_memory_inspector.cli:prompt_timeline_roundtrip_main"
+sam2-correction-roundtrip = "vos_memory_inspector.cli:correction_roundtrip_main"
+sam2-repeated-switch-roundtrip = "vos_memory_inspector.cli:repeated_switch_roundtrip_main"
+cmmt-sam2-prepare-case = "vos_memory_inspector.cli:prepare_handoff_case_main"
+cmmt-sam2-cached-handoff = "vos_memory_inspector.cli:cached_handoff_main"
+cmmt-sam2-cached-baseline = "vos_memory_inspector.cli:cached_baseline_main"
+sam2-direct-handoff-smoke = "vos_memory_inspector.cli:direct_handoff_main"
+sam2-ridge-handoff-smoke = "vos_memory_inspector.cli:ridge_handoff_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"vos_memory_inspector._vendor" = ["LICENSE.davis2017-evaluation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

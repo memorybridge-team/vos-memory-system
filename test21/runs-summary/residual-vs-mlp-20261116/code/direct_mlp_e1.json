@@ -1,0 +1,19 @@
+{
+  "model": "residual_mlp",
+  "model_options": {
+    "structure": "direct",
+    "spatial_init": "random",
+    "mlp_ratio": 4.5,
+    "freeze_pointer": true
+  },
+  "training": {
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "global_batch": 64,
+    "microbatch": 32,
+    "max_epochs": 1,
+    "min_epochs": 15,
+    "seed": 7,
+    "selection_metric": "normalized_spatial"
+  }
+}
