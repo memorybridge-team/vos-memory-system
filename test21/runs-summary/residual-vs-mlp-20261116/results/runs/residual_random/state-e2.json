@@ -1,0 +1,96 @@
+{
+  "schema_version": "cmmt.record_state_evaluation.v1",
+  "data_identity": {
+    "index_sha256": "3ae8b00b5cfdf7df624a6c1b476d95ceee7ce259f796338b02975c201556ae9c",
+    "content_sha256": "20247caa4ed0099c9ee1a8179f0a9e73eba436b2f64a6c5aabd7399aa85994dc",
+    "official": true,
+    "cases": 23358,
+    "records": 335281
+  },
+  "artifact_sha256": "4659f03cb0b351eec0b6ad8ebc5171e56d578e914af8eb0eb5fc05a66e3bdb40",
+  "normalization": {
+    "scope": "train_only",
+    "scales": {
+      "spatial": 0.8042111680477593,
+      "pointer": 0.6337650544928274
+    },
+    "sums": {
+      "spatial": [
+        54907719977.56645,
+        84897169408
+      ],
+      "pointer": [
+        33300429.219165612,
+        82907392
+      ]
+    }
+  },
+  "model": "residual_mlp",
+  "normalization_source": "preflight_report",
+  "preflight_receipt_digest": "11963724d9e444e92c39d2abf0596bca049bd2d82baa093f2db360a0ae27e0da",
+  "evaluation_role": "validation",
+  "sample_only": false,
+  "metrics": {
+    "all": {
+      "records": 11424,
+      "spatial_mse": 0.10119824720277902,
+      "pointer_mse": 0.1423077513244905,
+      "normalized_spatial": 0.15647061542670468,
+      "normalized_pointer": 0.35430067420595474,
+      "state_loss": 0.5107712896326594
+    },
+    "present": {
+      "records": 10223,
+      "spatial_mse": 0.09954970189923469,
+      "pointer_mse": 0.13549280904619176,
+      "normalized_spatial": 0.1539216691224519,
+      "normalized_pointer": 0.3373336529340757,
+      "state_loss": 0.49125532205652755
+    },
+    "absent": {
+      "records": 1201,
+      "spatial_mse": 0.11523078561921005,
+      "pointer_mse": 0.20031703934368122,
+      "normalized_spatial": 0.17816743313559424,
+      "normalized_pointer": 0.498725202484406,
+      "state_loss": 0.6768926356200002
+    },
+    "conditioning": {
+      "records": 714,
+      "spatial_mse": 0.09614469505408231,
+      "pointer_mse": 0.04727960504912341,
+      "normalized_spatial": 0.14865691868141356,
+      "normalized_pointer": 0.11771105782494985,
+      "state_loss": 0.2663679765063634
+    },
+    "nonconditioning": {
+      "records": 10710,
+      "spatial_mse": 0.10153515067935881,
+      "pointer_mse": 0.14864296107618163,
+      "normalized_spatial": 0.15699152854305745,
+      "normalized_pointer": 0.37007331529802173,
+      "state_loss": 0.5270648438410792
+    },
+    "spatial_used": {
+      "records": 4998,
+      "spatial_mse": 0.10066023995490873,
+      "pointer_mse": 0.12988836932474565,
+      "normalized_spatial": 0.15563875986096937,
+      "normalized_pointer": 0.32338039491844384,
+      "state_loss": 0.4790191547794132
+    },
+    "spatial_unused": {
+      "records": 6426,
+      "spatial_mse": 0.10161669728445591,
+      "pointer_mse": 0.1519672706576254,
+      "normalized_spatial": 0.15711761420005438,
+      "normalized_pointer": 0.3783497803184632,
+      "state_loss": 0.5354673945185175
+    },
+    "presence_disagreements": 598,
+    "usage_unsupported_records": 0
+  },
+  "historical_comparison_data_match": true,
+  "vos_score": false,
+  "cuda_training_executed": false
+}

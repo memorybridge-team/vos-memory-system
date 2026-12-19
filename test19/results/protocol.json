@@ -1,0 +1,22 @@
+{
+ "question": "Does training the conditioning (first-prompt) record harder close the gap that re-encoding the first prompt with Large (method 1) showed, without hurting M3-VOS?",
+ "parent": "six-direction Small->Large Transformer, sha256 7362501a...",
+ "arms": {
+  "c0": "state loss, 3 more epochs (control)",
+  "a1": "state loss, conditioning records weighted (N_rest/N_cond on train = 13.30) so they carry half the loss",
+  "a2": "state loss + read matching through frozen Large on frame switch+1 with the conditioning record only"
+ },
+ "training": "lr 1e-5, global batch 64, 3 epochs, seed 17, one seed; each arm selects its epoch by its own objective on the validation role (MOSEv2/LVOSv2), never on PUMaVOS or M3-VOS",
+ "gates_vs_c0_all_required": [
+  "G1 paper-puma: arm - c0 mean >= +2.0 and 95% CI lower > 0",
+  "G2 full-m3: arm - c0 mean >= -0.5",
+  "G3 paper-puma: 10-point failures (target - arm >= 10) <= c0 count",
+  "G4 mechanism: validation conditioning state loss at the selected epoch < c0"
+ ],
+ "reported_not_gated": [
+  "closure = (arm - TT) / (method1 - TT) per dataset, TT = parent, method1 from test18",
+  "arm - TT, arm - OLV, full-m3 10-point failures, c0 - TT (effect of extra training alone)"
+ ],
+ "statistics": "paired per switch case, video-cluster bootstrap 5000, seed 7, case-weighted ratio of sums",
+ "multiplicity": "two arms, no correction; exploratory, PUMaVOS and M3-VOS were evaluated many times before"
+}

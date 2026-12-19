@@ -1,0 +1,164 @@
+{
+ "args": {
+  "out": "/workspace/translator-refactor-20261112/e2e/runs/smoke",
+  "init": "/workspace/translator-refactor-20261112/runs/sb-tf/train/paired_translators.pt",
+  "model": "transformer",
+  "pointer": "model",
+  "train_pointer": false,
+  "updates": 40,
+  "batch": 4,
+  "lr": 0.0001,
+  "clip": 1.0,
+  "cond_share": 0.7,
+  "alone_share": 0.0,
+  "w_feature": 10.0,
+  "w_mask": 5.0,
+  "w_score": 0.5,
+  "w_dice": 0.0,
+  "w_logit": 0.0,
+  "lvos_share": 0.0,
+  "lam": 0.1,
+  "seed": 7,
+  "held_out": 8,
+  "log_every": 10,
+  "val_every": 20,
+  "probe": false,
+  "probe_models": null
+ },
+ "history": [
+  {
+   "step": 0,
+   "dev": {
+    "cond": {
+     "bad": 0.0,
+     "feature": 0.0133,
+     "mask": 0.00418,
+     "score": 0.08874,
+     "dice": 0.02398,
+     "logit": 0.03296,
+     "state": 0.13014,
+     "iou": 0.99095,
+     "gap": -0.08081,
+     "lost": 0.0,
+     "extra": 0.0
+    },
+    "alone": {
+     "bad": 0.125,
+     "feature": 0.04148,
+     "mask": 0.3725,
+     "score": 0.1651,
+     "dice": 0.15229,
+     "logit": 0.47145,
+     "state": 0.13014,
+     "iou": 0.84151,
+     "gap": -0.76074,
+     "lost": 0.125,
+     "extra": 0.0
+    },
+    "all": {
+     "bad": 0.0,
+     "feature": 0.04988,
+     "mask": 0.0096,
+     "score": 0.07072,
+     "dice": 0.04641,
+     "logit": 0.34718,
+     "state": 0.13531,
+     "iou": 0.97508,
+     "gap": -0.50146,
+     "lost": 0.0,
+     "extra": 0.0
+    }
+   }
+  },
+  {
+   "step": 20,
+   "dev": {
+    "cond": {
+     "bad": 0.0,
+     "feature": 0.01251,
+     "mask": 0.00417,
+     "score": 0.08838,
+     "dice": 0.02394,
+     "logit": 0.03182,
+     "state": 0.13016,
+     "iou": 0.99114,
+     "gap": -0.0708,
+     "lost": 0.0,
+     "extra": 0.0
+    },
+    "alone": {
+     "bad": 0.125,
+     "feature": 0.03854,
+     "mask": 0.37262,
+     "score": 0.15977,
+     "dice": 0.15241,
+     "logit": 0.4529,
+     "state": 0.13016,
+     "iou": 0.84142,
+     "gap": -0.71692,
+     "lost": 0.125,
+     "extra": 0.0
+    },
+    "all": {
+     "bad": 0.0,
+     "feature": 0.04738,
+     "mask": 0.00759,
+     "score": 0.06897,
+     "dice": 0.03976,
+     "logit": 0.34171,
+     "state": 0.13532,
+     "iou": 0.97555,
+     "gap": -0.47583,
+     "lost": 0.0,
+     "extra": 0.0
+    }
+   }
+  },
+  {
+   "step": 40,
+   "dev": {
+    "cond": {
+     "bad": 0.0,
+     "feature": 0.01203,
+     "mask": 0.00417,
+     "score": 0.08824,
+     "dice": 0.02409,
+     "logit": 0.03338,
+     "state": 0.1302,
+     "iou": 0.99123,
+     "gap": -0.04956,
+     "lost": 0.0,
+     "extra": 0.0
+    },
+    "alone": {
+     "bad": 0.125,
+     "feature": 0.03691,
+     "mask": 0.3727,
+     "score": 0.15605,
+     "dice": 0.15239,
+     "logit": 0.44032,
+     "state": 0.1302,
+     "iou": 0.84123,
+     "gap": -0.67773,
+     "lost": 0.125,
+     "extra": 0.0
+    },
+    "all": {
+     "bad": 0.0,
+     "feature": 0.04598,
+     "mask": 0.00636,
+     "score": 0.06769,
+     "dice": 0.03572,
+     "logit": 0.33594,
+     "state": 0.13534,
+     "iou": 0.97569,
+     "gap": -0.45703,
+     "lost": 0.0,
+     "extra": 0.0
+    }
+   }
+  }
+ ],
+ "best": 0.99123,
+ "seconds": 13.032308334019035
+}

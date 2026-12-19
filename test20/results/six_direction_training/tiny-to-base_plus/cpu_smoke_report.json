@@ -1,0 +1,140 @@
+{
+  "schema_version": "cmmt.state_training_cpu_smoke.v1",
+  "model": "transformer",
+  "options": {},
+  "samples": [
+    {
+      "case_id": "MOSEv2|train:001ca3cb:obj1:switch7",
+      "runtime_switch": 7,
+      "indexed_frame": 7,
+      "records": 8,
+      "initial_raw_loss": 0.10343919694423676,
+      "final_raw_loss": 0.10343919694423676,
+      "finite_forward_backward": true
+    },
+    {
+      "case_id": "MOSEv2|train:00xdyp74:obj1:switch10",
+      "runtime_switch": 10,
+      "indexed_frame": 10,
+      "records": 11,
+      "initial_raw_loss": 0.10152940452098846,
+      "final_raw_loss": 0.10152940452098846,
+      "finite_forward_backward": true
+    }
+  ],
+  "preflight": {
+    "schema_version": "cmmt.state_training_preflight.v2",
+    "data_identity": {
+      "index_sha256": "f65ec476d40b676e3744e84d8be74e9434003bc25eef2317c843e032793c7506",
+      "content_sha256": "19eca087abec2f2a416e3e78a7ba6cd58d9b81aebf29a85949b850e71df4d8c0",
+      "official": true,
+      "cases": 23358,
+      "records": 335281,
+      "model_direction": [
+        "sam2.1-tiny",
+        "sam2.1-base-plus"
+      ]
+    },
+    "files": [
+      {
+        "case_id": "MOSEv2|train:001ca3cb:obj1:switch7",
+        "sha256": "d9147140afbc09690c81a2a45d73491038ebcc6d22260b8f3a9e93de170c935b",
+        "stamp": [
+          66305,
+          43700859,
+          4207249,
+          1794575253835961541,
+          1794576966212081157,
+          66305,
+          104364028,
+          96,
+          1794576966213608477,
+          1794576966214081164,
+          66305,
+          104225479,
+          4207761,
+          1793945324540081253,
+          1793945324545725128,
+          66305,
+          104225480,
+          96,
+          1793945324543532917,
+          1793945324545725128
+        ]
+      },
+      {
+        "case_id": "MOSEv2|train:00xdyp74:obj1:switch10",
+        "sha256": "9ca5df3dcde08d8b52607d06d20d1e97592e7c357219bf85cd7bd16da6f62dfc",
+        "stamp": [
+          66305,
+          43694975,
+          5783313,
+          1794574659313225581,
+          1794576966250263509,
+          66305,
+          104364112,
+          97,
+          1794576966250887394,
+          1794576966250887394,
+          66305,
+          104209783,
+          5783825,
+          1793945099981507427,
+          1793945099990507836,
+          66305,
+          104209784,
+          97,
+          1793945099986785968,
+          1793945099990507836
+        ]
+      }
+    ],
+    "official": true,
+    "full_data_ready": false,
+    "sample_data_ready": false,
+    "checked_cases": 2,
+    "checked_records": 19,
+    "expected_cases": 23358,
+    "missing": [],
+    "invalid": [],
+    "normalization": {
+      "scope": "sample_only",
+      "scales": {
+        "spatial": 0.8143679745154644,
+        "pointer": 0.5345421248867102
+      },
+      "sums": {
+        "spatial": [
+          3303200.197289439,
+          4980736
+        ],
+        "pointer": [
+          1389.816417866134,
+          4864
+        ]
+      }
+    },
+    "source_spec": {
+      "feature_channels": 64,
+      "height": 64,
+      "width": 64,
+      "pointer_dim": 256,
+      "positional_policy": "regenerate_at_target"
+    },
+    "memory": {
+      "worker_cache_ceiling_bytes": 67108864,
+      "queued_tensor_bytes": 33619968,
+      "observed_peak_case_bytes": 11557348,
+      "note": "per process; excludes model, activations, optimizer and Python overhead"
+    },
+    "historical_comparison_data_match": false,
+    "selective_handoff_verified": false,
+    "cuda_training_executed": false,
+    "receipt_digest": "bd22e04a564c12408aa5252dbbd6b35c66aefad837d6b62705bdd1ff3de48af9"
+  },
+  "cuda_training_executed": false,
+  "official_training_completed": false,
+  "validation_or_benchmark_score": false,
+  "official_ridge_initialization_used": false,
+  "selective_handoff_verified": false
+}

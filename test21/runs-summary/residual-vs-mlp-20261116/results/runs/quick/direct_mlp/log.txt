@@ -1,0 +1,5 @@
+command: quick_check.py --out runs/quick/direct_mlp --updates 16000 --eval-every 1000 --seeds 0 1 2 --models direct_mlp | torch 2.8.0+cu128 | NVIDIA GeForce RTX 4080 SUPER
+20841 common cases; fit records 2249, held-out records 543 (5s)
+ridge: error 0.1603 R2 0.7902
+direct_mlp       seed 0: error 1.0628 -> 0.1651 0.1550 0.1523 0.1510 0.1501 0.1498 0.1493 0.1489 | final 0.1491 R2 0.8048 std 0.898 | 141s
+direct_mlp       seed 1: error 1.0802 -> 0.1652 0.1552 0.1528 0.1513 0.1505 0.1500 0.1494 0.1489 | final 0.1488 R2 0.8053 std 0.895 | 144s

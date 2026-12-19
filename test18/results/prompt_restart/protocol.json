@@ -1,0 +1,41 @@
+{
+  "protocol": {
+    "question": "Does re-encoding the initial prompt with Large (method 1) beat the translator (TT), match original_last_visible (OLV), and does translated memory still add over a prompt-only restart?",
+    "arms": {
+      "TT": "prompt-compare TT (copied from test18 baseline)",
+      "native_prompt_spatial": "method 1, prompt-compare",
+      "restart": "this script: Large from initial RGB + GT mask only, no translated records",
+      "OLV": "six-direction reference original_last_visible"
+    },
+    "primary_dataset": "full-m3",
+    "Q1_adopt_method1_all_required": [
+      "full-m3 all: native_prompt_spatial - TT mean >= +2.0 and 95% CI lower > 0",
+      "paper-puma all: native_prompt_spatial - TT mean > 0",
+      "both datasets: count of 10-point and 20-point failures (target - arm >= threshold) <= TT count",
+      "both datasets both_tracked: native_prompt_spatial - TT mean >= -0.5",
+      "both datasets time bin 301+: native_prompt_spatial - TT mean >= -0.5; if the bin has fewer than 10 cases it is reported as not evaluable and does not block"
+    ],
+    "Q2_method1_vs_OLV": "full-m3: native_prompt_spatial - OLV 95% CI lower >= -1.0 -> prefer method 1, else OLV",
+    "Q3_translated_memory": "full-m3: native_prompt_spatial - restart 95% CI lower > 0 -> translated memory adds value; otherwise no evidence that it does",
+    "subsets": {
+      "both_tracked": "test18 definition",
+      "source_lost": "object visible at switch and switch+1 and Source-only J at switch+1 < 0.5"
+    },
+    "statistics": "paired per switch case, video-cluster bootstrap 5000, seed 7, case-weighted ratio of sums",
+    "multiplicity": "three separate pre-specified questions; no correction; not a single confirmatory test",
+    "data_status": "PUMaVOS and M3-VOS were evaluated many times before; exploratory, not holdout evidence"
+  },
+  "hashes": {
+    "unseen_eval.py": "fdf6bdd7fec14de88f3120970a873572945ca42718bc1da1c6b8731c9f643543",
+    "jf_eval.py": "707fed37ce887547124fda6d026af93a6a91c657f5d58ab8414818272f2cf0ef",
+    "cohorts.json": "313c682ece7ab2bd775db1187c8520eb27e676f685c25cdc0f9fd196504a1ae6",
+    "sam2.1_hiera_small.pt": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38",
+    "sam2.1_hiera_large.pt": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "transformer": "7362501a6c110c1cb8f6da08d8f7418abf423cc15c94409cae8c51720f7214ec",
+    "ridge": "4b266547b167f915f75a30b1f797f463ce5de73839dd3a15812338ca93f180e8",
+    "base_runner": "36ec873dfa53019c62a3df32708e5af766114bb3755de17095c9dcbb815fb9f6",
+    "runner": "0a134cc87ba41f7d3c698370773489fb465923e44fb0d0bad4402a33bae40205"
+  },
+  "written_before_reading_results": true,
+  "compare_summary_exists": false
+}

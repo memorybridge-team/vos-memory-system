@@ -1,0 +1,53 @@
+--- src/vos_memory_inspector/state_training/data.py	2026-11-26 14:22:50.000000000 +0900
++++ /home/polar/cmmt-large-to-small-ieie/source/src/vos_memory_inspector/state_training/data.py	2026-12-13 13:20:23.814986947 +0900
+@@ -12,7 +12,7 @@
+ from torch.utils.data import Dataset, DataLoader
+ 
+ from ..state_schema import CanonicalState, StateSpec, validate_paired_state_contract
+-from .split_index import MODEL_DIRECTIONS, SPLIT_SCHEMA, valid_checksum
++from .split_index import IEIE_SPLIT_POLICY, MODEL_DIRECTIONS, SPLIT_SCHEMA, valid_checksum
+ from .storage import digest, sha256
+ from .usage import MemoryPolicy, record_usage
+ 
+@@ -64,6 +64,8 @@
+                       key=lambda pair: len(pair[0].parts), reverse=True)
+     entries, keys, paths = [], set(), set()
+     videos = {'train': set(), 'validation': set()}
++    # The paper split also validates on held-out MOSEv2 train videos; roles come from ieie_split.json.
++    ieie = split and original.get('split_policy') == IEIE_SPLIT_POLICY
+     for source in original['entries']:
+         e = dict(source)
+         case = e['case']
+@@ -73,8 +75,10 @@
+         if official:
+             if case['dataset'] not in ('MOSEv2', 'LVOS v2'):
+                 raise ValueError('unknown official dataset')
++            ieie_mose_validation = (ieie and role == 'validation' and case['dataset'] == 'MOSEv2'
++                                    and case['official_split'] == 'train')
+             if (role == 'train' and case['official_split'] != 'train') or (
+-                role == 'validation' and (case['dataset'] != 'LVOS v2' or
++                role == 'validation' and not ieie_mose_validation and (case['dataset'] != 'LVOS v2' or
+                 case['official_split'] not in ('val', 'valid', 'validation'))):
+                 raise ValueError('invalid official dataset role')
+         keys.add(case['case_id'])
+--- src/vos_memory_inspector/state_training/split_index.py	2026-11-26 14:22:50.000000000 +0900
++++ /home/polar/cmmt-large-to-small-ieie/source/src/vos_memory_inspector/state_training/split_index.py	2026-12-13 13:20:11.958732006 +0900
+@@ -1,6 +1,6 @@
+ """Indexes over published model states, preserving the official video split."""
+ import hashlib
+-from itertools import combinations
++from itertools import combinations, permutations
+ import json
+ from pathlib import Path
+ 
+@@ -10,7 +10,9 @@
+ MODEL_IDS = {name: f'sam2.1-{name.replace("_", "-")}'
+              for name in ('tiny', 'small', 'base_plus', 'large')}
+ DIRECTIONS = tuple(combinations(MODEL_IDS, 2))
+-MODEL_DIRECTIONS = tuple((MODEL_IDS[a], MODEL_IDS[b]) for a, b in DIRECTIONS)
++# Both directions are valid pairs; prepare_indexes still writes only the six small-to-large ones.
++MODEL_DIRECTIONS = tuple((MODEL_IDS[a], MODEL_IDS[b]) for a, b in permutations(MODEL_IDS, 2))
++IEIE_SPLIT_POLICY = "ieie2026-paper-split"
+ 
+ 
+ def prepare_indexes(reference_path, catalog_path, output):

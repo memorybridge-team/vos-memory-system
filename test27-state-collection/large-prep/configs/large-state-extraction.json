@@ -1,0 +1,24 @@
+{
+  "scope": "large_state_only",
+  "model_id": "sam2.1-large",
+  "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+  "checkpoint": {
+    "path": "/workspace/j700qtcgrg/CMMT/checkpoints/sam2.1_hiera_large.pt",
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+  },
+  "sam2_repo": "/workspace/j700qtcgrg/CMMT-task07-repair-20261003/sam2",
+  "plan": "/workspace/cmmt-large-prep-20261103/data/large-only/plan.json",
+  "output_root": "/workspace/cmmt-large-prep-20261103/data/large-only",
+  "physical_gpu_index": 1,
+  "gpu_memory_mib": 32760,
+  "device_after_visibility_mapping": "cuda:0",
+  "precision": "autocast_bfloat16",
+  "seed": 7,
+  "rgb_loading": "one_frame_cpu_cache",
+  "offload_state_to_cpu": true,
+  "run_by_video_object_prompt": true,
+  "cases": 23358,
+  "reference_model": "sam2.1-small",
+  "tiny_state_required": false,
+  "translator_training_in_scope": false
+}

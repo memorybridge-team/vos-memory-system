@@ -211,3 +211,35 @@ trainer는 `cmmt-state-training`으로 실행합니다. 기존 소규모 collect
 200GB 다운로드는 형식·실행 검사 샘플입니다. 공식 validation을 포함한 전체 index가
 준비되지 않으면 전체 학습 준비 완료로 표시하지 않습니다. FiLM·부재 전용 분기·
 새 attention 손실은 추가하지 않았으며, 실제 spatial 번역 생략도 비활성화 상태입니다.
+
+## 아카이브된 실험 결과 (`results/`, 2026-12-19 추가)
+
+### 1. 리팩토링된 Small → Base+ 전체 학습 및 End-to-End 파인튜닝 (`results/translator-refactor-20261112/`)
+
+전체 공식 인덱스(23,358 cases, 335,281 records; validation 11,424 records)로 학습한 결과:
+
+#### 상태 공간 평가 (`ridge-state.json`, `transformer-state.json`)
+
+| 모델 | all spatial MSE | all pointer MSE | norm spatial | norm pointer | **all state_loss** | present loss | absent loss | cond loss | non-cond loss |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `ridge` (기준선) | 0.10839 | 0.14231 | 0.16760 | 0.35430 | 0.52190 | 0.50229 | 0.68880 | 0.27731 | 0.53820 |
+| **`transformer`** | **0.08931** | **0.14168** | **0.13809** | **0.35274** | **0.49083** | **0.47123** | **0.65764** | **0.24880** | **0.50697** |
+
+#### End-to-End 파인튜닝 (`e2e_tf_result.json`, `e2e_tf_tgt_result.json`) 및 J&F 평가 (`ft/jf_summary.txt`)
+
+- `ft` (`e2e_tf`, model pointer, 12,000 updates, best dev cond IoU **0.96742**, 4,032 s)
+- `ftt` (`e2e_tf_tgt`, target pointer supervision, 12,000 updates, best dev cond IoU **0.96974**, 3,667 s)
+
+| 데이터셋 | 전환 | n | Small | Base+ | OLV | Ridge | TF (MSE) | **FT (`ft`)** | **FT-tgt (`ftt`)** | `ftt − tf` [95% CI] | `ftt − base` [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| PUMaVOS | 25% | 26 | 76.38 | 71.54 | 75.14 | 65.11 | 66.45 | 68.90 | **70.83** | +4.38 [+1.36, +7.82] | −0.71 [−4.72, +3.16] |
+| PUMaVOS | 50% | 26 | 73.07 | 69.53 | 72.05 | 64.03 | 64.32 | 66.68 | **67.38** | +3.05 [−0.21, +6.26] | −2.15 [−6.74, +1.64] |
+| PUMaVOS | 75% | 26 | 69.16 | 67.54 | 67.35 | 61.27 | 62.25 | 65.19 | **65.37** | +3.12 [+1.42, +5.15] | −2.18 [−11.06, +3.40] |
+| M3-VOS | 50% | 110 | 62.40 | 60.23 | 64.46 | 58.72 | 59.70 | 61.19 | **61.37** | +1.67 [+0.05, +3.31] | +1.14 [−1.39, +3.85] |
+
+### 2. 구조 진단 실험 (`results/translator-structure-20261113/`, 부분 완료 7/26 cases)
+
+마스크 경로(`oc`: oracle conditioning, `rm`: re-encoded Small masks) 진단 실험은 2026-11-13 10:10 KST에 범위 변경으로 중단되었으며, 완료된 PUMaVOS 7개 케이스 요약(`diag_summary.txt`)은 다음과 같다:
+- 25% (n=7): Small 76.90 | Base+ 78.68 | TF 74.27 | `ftt` 77.19 | `oc` 78.63 (+1.45 vs `ftt`) | `rm` 78.67 (+1.49 vs `ftt`)
+- 50% (n=7): Small 71.91 | Base+ 76.55 | TF 69.71 | `ftt` 73.64 | `oc` 72.01 | `rm` 71.95
+- 75% (n=7): Small 65.05 | Base+ 72.08 | TF 57.40 | `ftt` 62.16 | `oc` 58.02 | `rm` 58.14

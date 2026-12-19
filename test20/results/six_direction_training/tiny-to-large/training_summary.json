@@ -1,0 +1,3430 @@
+{
+  "identity": {
+    "data": {
+      "index_sha256": "9d9f990fd98ad6eb6754b6aadf522d94887d82c24abe33595faa263646b84d92",
+      "content_sha256": "30a0f9278cf1b24fc89d5cad9ec883a9ae74b551a405cc9af186df70d792cec4",
+      "official": true,
+      "cases": 23358,
+      "records": 335281,
+      "model_direction": [
+        "sam2.1-tiny",
+        "sam2.1-large"
+      ]
+    },
+    "config": {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "global_batch": 64,
+      "min_epochs": 15,
+      "early_stop_checks": 8,
+      "relative_improvement": 0.002,
+      "clip_norm": 1.0,
+      "seed": 7,
+      "spatial_loss_records": "all"
+    },
+    "model": "transformer",
+    "options": {},
+    "spec": {
+      "feature_channels": 64,
+      "height": 64,
+      "width": 64,
+      "pointer_dim": 256,
+      "positional_policy": "regenerate_at_target"
+    },
+    "normalization": {
+      "spatial": 1.439979959437578,
+      "pointer": 0.5470658914066888
+    },
+    "world_size": 2,
+    "determinism": {
+      "schema_version": "cmmt.deterministic_execution.v1",
+      "deterministic_algorithms": true,
+      "warn_only": false,
+      "broadcast_buffers": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "cublas_workspace_config": ":4096:8",
+      "torch_version": "2.8.0+cu128"
+    },
+    "ridge_sha256": "038dbadc8326daeae2c2c65da052b0f80ebdfbd0c1aa95b52366f0c6d62df604"
+  },
+  "signature": "76959031d7da424b920320f6fd663dbce001bbde00f9f6a8766045dfa0429b36",
+  "history": [
+    {
+      "epoch": 1,
+      "step": 5061,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.474583170651939,
+          "pointer_mse": 0.12934748609428928,
+          "normalized_spatial": 0.2288755693142372,
+          "normalized_pointer": 0.4321939828969526,
+          "state_loss": 0.6610695522111898
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4747968612517797,
+          "pointer_mse": 0.1479454296327385,
+          "normalized_spatial": 0.22897862513399678,
+          "normalized_pointer": 0.49433604328238345,
+          "state_loss": 0.7233146684163803
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4737945410751901,
+          "pointer_mse": 0.060711390954607626,
+          "normalized_spatial": 0.22849523968074323,
+          "normalized_pointer": 0.20285742426225903,
+          "state_loss": 0.43135266394300226
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4636070384990935,
+          "pointer_mse": 0.12856773431798665,
+          "normalized_spatial": 0.22358214836991708,
+          "normalized_pointer": 0.42958856677293494,
+          "state_loss": 0.6531707151428521
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4754083127821559,
+          "pointer_mse": 0.12940610474362577,
+          "normalized_spatial": 0.22927350772945557,
+          "normalized_pointer": 0.4323898477590675,
+          "state_loss": 0.6616633554885231
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4752828071348581,
+          "pointer_mse": 0.130517584602935,
+          "normalized_spatial": 0.22921298055897463,
+          "normalized_pointer": 0.4361036803337063,
+          "state_loss": 0.6653166608926809
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.47392017732634645,
+          "pointer_mse": 0.1282386709875054,
+          "normalized_spatial": 0.2285558298370912,
+          "normalized_pointer": 0.42848905416762345,
+          "state_loss": 0.6570448840047146
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.45037536711773785,
+          "pointer_mse": 0.16271541883485166,
+          "normalized_spatial": 0.2172009563941744,
+          "normalized_pointer": 0.5436876051361095,
+          "state_loss": 0.7608885615302838
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.44819937181995134,
+          "pointer_mse": 0.1661198381684205,
+          "normalized_spatial": 0.2161515467365967,
+          "normalized_pointer": 0.5550629290457981,
+          "state_loss": 0.7712144757823949
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4715846684162951,
+          "pointer_mse": 0.1295327389523429,
+          "normalized_spatial": 0.2274294921064629,
+          "normalized_pointer": 0.4328129757586065,
+          "state_loss": 0.6602424678650693
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.438836566916033,
+          "pointer_mse": 0.13036480564780595,
+          "normalized_spatial": 0.2116361794937619,
+          "normalized_pointer": 0.43559319383633494,
+          "state_loss": 0.6472293733300969
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4511446204645182,
+          "pointer_mse": 0.16487212638065468,
+          "normalized_spatial": 0.21757194152086856,
+          "normalized_pointer": 0.550893899222761,
+          "state_loss": 0.7684658407436296
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.44935410144496984,
+          "pointer_mse": 0.16059149531781727,
+          "normalized_spatial": 0.2167084341626027,
+          "normalized_pointer": 0.536590853649757,
+          "state_loss": 0.7532992878123597
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.45116968486322406,
+          "pointer_mse": 0.1643673593481006,
+          "normalized_spatial": 0.21758402924095238,
+          "normalized_pointer": 0.5492073007366056,
+          "state_loss": 0.766791329977558
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6610695267902117,
+      "lr": 0.0003,
+      "seconds": 363.2049240700435
+    },
+    {
+      "epoch": 2,
+      "step": 10122,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4448286362844194,
+          "pointer_mse": 0.1296648273948839,
+          "normalized_spatial": 0.2145259538744587,
+          "normalized_pointer": 0.4332543282100553,
+          "state_loss": 0.647780282084514
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.44538818415278153,
+          "pointer_mse": 0.14836342952700962,
+          "normalized_spatial": 0.2147958050719928,
+          "normalized_pointer": 0.495732723222679,
+          "state_loss": 0.7105285282946718
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4427636133076202,
+          "pointer_mse": 0.060657249634130606,
+          "normalized_spatial": 0.21353006245080658,
+          "normalized_pointer": 0.20267651968001452,
+          "state_loss": 0.41620658213082107
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4341677045273583,
+          "pointer_mse": 0.12890053770374596,
+          "normalized_spatial": 0.20938454352489722,
+          "normalized_pointer": 0.4307005761761023,
+          "state_loss": 0.6400851197009996
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4456300828976363,
+          "pointer_mse": 0.12972228366591515,
+          "normalized_spatial": 0.2149124647353959,
+          "normalized_pointer": 0.4334463091705611,
+          "state_loss": 0.648358773905957
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4454975110170331,
+          "pointer_mse": 0.1309101964727256,
+          "normalized_spatial": 0.21484852975724142,
+          "normalized_pointer": 0.4374155302417418,
+          "state_loss": 0.6522640599989832
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.44419479357580294,
+          "pointer_mse": 0.12848468398231724,
+          "normalized_spatial": 0.21422027276361993,
+          "normalized_pointer": 0.42931106732986324,
+          "state_loss": 0.6435313400934832
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4396499481719999,
+          "pointer_mse": 0.16197076372013763,
+          "normalized_spatial": 0.2120284460332037,
+          "normalized_pointer": 0.5411994589058979,
+          "state_loss": 0.7532279049391016
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4374554506566416,
+          "pointer_mse": 0.16531438624820527,
+          "normalized_spatial": 0.21097011337573432,
+          "normalized_pointer": 0.5523716399922478,
+          "state_loss": 0.7633417533679822
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4610395895234841,
+          "pointer_mse": 0.129380666812039,
+          "normalized_spatial": 0.22234395371339222,
+          "normalized_pointer": 0.4323048509701765,
+          "state_loss": 0.6546488046835688
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4276296877059616,
+          "pointer_mse": 0.12642243116342722,
+          "normalized_spatial": 0.2062314769715097,
+          "normalized_pointer": 0.42242037863965687,
+          "state_loss": 0.6286518556111665
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.44045129886973583,
+          "pointer_mse": 0.16434065255725167,
+          "normalized_spatial": 0.21241491063731666,
+          "normalized_pointer": 0.5491180642569806,
+          "state_loss": 0.7615329748942973
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.43857382021459784,
+          "pointer_mse": 0.1593408629107399,
+          "normalized_spatial": 0.21150946555910255,
+          "normalized_pointer": 0.5324120650433766,
+          "state_loss": 0.7439215306024791
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.44048693658331267,
+          "pointer_mse": 0.164016242127447,
+          "normalized_spatial": 0.21243209751306016,
+          "normalized_pointer": 0.5480340985767479,
+          "state_loss": 0.760466196089808
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6477802574777004,
+      "lr": 0.0003,
+      "seconds": 355.3655117948074
+    },
+    {
+      "epoch": 3,
+      "step": 15183,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4379841654019217,
+          "pointer_mse": 0.1296659361719803,
+          "normalized_spatial": 0.21122509479061377,
+          "normalized_pointer": 0.4332580330117789,
+          "state_loss": 0.6444831278023927
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4386046918113533,
+          "pointer_mse": 0.1483711500615618,
+          "normalized_spatial": 0.21152435389632138,
+          "normalized_pointer": 0.49575852015680544,
+          "state_loss": 0.7072828740531268
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4356940998585791,
+          "pointer_mse": 0.060633957583638785,
+          "normalized_spatial": 0.21012067287384112,
+          "normalized_pointer": 0.20259869301035233,
+          "state_loss": 0.41271936588419345
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4273409398107789,
+          "pointer_mse": 0.12892686836613973,
+          "normalized_spatial": 0.20609222353189144,
+          "normalized_pointer": 0.43078855588251874,
+          "state_loss": 0.6368807794144102
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.43878428093573274,
+          "pointer_mse": 0.12972149636159847,
+          "normalized_spatial": 0.21161096371653165,
+          "normalized_pointer": 0.43344367851882865,
+          "state_loss": 0.6450546422353602
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.43865755844920323,
+          "pointer_mse": 0.1308396142863503,
+          "normalized_spatial": 0.21154984970524146,
+          "normalized_pointer": 0.4371796911298098,
+          "state_loss": 0.6487295408350513
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.43734604102340824,
+          "pointer_mse": 0.12855372893976932,
+          "normalized_spatial": 0.2109173487737777,
+          "normalized_pointer": 0.42954177003666666,
+          "state_loss": 0.6404591188104444
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4354935923085159,
+          "pointer_mse": 0.16165684010412515,
+          "normalized_spatial": 0.2100239747974861,
+          "normalized_pointer": 0.5401505332404161,
+          "state_loss": 0.7501745080379022
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.43320561419489667,
+          "pointer_mse": 0.16489540313714524,
+          "normalized_spatial": 0.20892055957816055,
+          "normalized_pointer": 0.5509716747899587,
+          "state_loss": 0.7598922343681193
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.45779438368688746,
+          "pointer_mse": 0.13009075206544107,
+          "normalized_spatial": 0.22077889962103445,
+          "normalized_pointer": 0.434677487525637,
+          "state_loss": 0.6554563871466714
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4238041486559796,
+          "pointer_mse": 0.12388961276962977,
+          "normalized_spatial": 0.20438654760581876,
+          "normalized_pointer": 0.41395737017599016,
+          "state_loss": 0.6183439177818089
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.43627288855201835,
+          "pointer_mse": 0.1641746552597582,
+          "normalized_spatial": 0.21039980327693059,
+          "normalized_pointer": 0.5485634107780446,
+          "state_loss": 0.7589632140549751
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.43449380962239975,
+          "pointer_mse": 0.1590107516853326,
+          "normalized_spatial": 0.2095418130909068,
+          "normalized_pointer": 0.5313090510643977,
+          "state_loss": 0.7408508641553045
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.43627120106438405,
+          "pointer_mse": 0.16371490887429715,
+          "normalized_spatial": 0.21039898945815888,
+          "normalized_pointer": 0.5470272415995416,
+          "state_loss": 0.7574262310577005
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6444831025131962,
+      "lr": 0.0003,
+      "seconds": 355.84213937306777
+    },
+    {
+      "epoch": 4,
+      "step": 20244,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4343364241564583,
+          "pointer_mse": 0.12964282563906807,
+          "normalized_spatial": 0.20946591135155593,
+          "normalized_pointer": 0.43318081285414145,
+          "state_loss": 0.6426467242056974
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4349970457778886,
+          "pointer_mse": 0.1483286152535868,
+          "normalized_spatial": 0.20978450703521334,
+          "normalized_pointer": 0.49561639688386394,
+          "state_loss": 0.7054009039190773
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.431898386404269,
+          "pointer_mse": 0.060682532739441054,
+          "normalized_spatial": 0.2082901273940772,
+          "normalized_pointer": 0.20276099914161116,
+          "state_loss": 0.41105112653568837
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4237021228248861,
+          "pointer_mse": 0.128726980959787,
+          "normalized_spatial": 0.20433734396434913,
+          "normalized_pointer": 0.43012066401317417,
+          "state_loss": 0.6344580079775233
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.43513586879979077,
+          "pointer_mse": 0.12971167521368018,
+          "normalized_spatial": 0.20985145672946426,
+          "normalized_pointer": 0.4334108627203652,
+          "state_loss": 0.6432623194498295
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.43500998323290563,
+          "pointer_mse": 0.13082632916336773,
+          "normalized_spatial": 0.20979074633648992,
+          "normalized_pointer": 0.43713530101146664,
+          "state_loss": 0.6469260473479566
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.43369814244448457,
+          "pointer_mse": 0.12852130759851074,
+          "normalized_spatial": 0.2091580894580611,
+          "normalized_pointer": 0.42943343929880295,
+          "state_loss": 0.6385915287568641
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.43205075528399617,
+          "pointer_mse": 0.16237666256161973,
+          "normalized_spatial": 0.2083636098019035,
+          "normalized_pointer": 0.5425557051094424,
+          "state_loss": 0.7509193149113459
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.42985189410321856,
+          "pointer_mse": 0.16579934665215051,
+          "normalized_spatial": 0.20730317269474247,
+          "normalized_pointer": 0.5539920577897427,
+          "state_loss": 0.7612952304844851
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.45348292903191395,
+          "pointer_mse": 0.1290159571411216,
+          "normalized_spatial": 0.21869962943247293,
+          "normalized_pointer": 0.43108623180691014,
+          "state_loss": 0.6497858612393831
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.41987345974986295,
+          "pointer_mse": 0.12871824380229502,
+          "normalized_spatial": 0.20249090798600508,
+          "normalized_pointer": 0.4300914701957319,
+          "state_loss": 0.632582378181737
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.43286257498627173,
+          "pointer_mse": 0.16462055714557472,
+          "normalized_spatial": 0.20875512325629672,
+          "normalized_pointer": 0.5500533207703565,
+          "state_loss": 0.7588084440266533
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4309673602221345,
+          "pointer_mse": 0.16023499222856913,
+          "normalized_spatial": 0.20784112464669835,
+          "normalized_pointer": 0.5353996554694932,
+          "state_loss": 0.7432407801161915
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.43289339588766634,
+          "pointer_mse": 0.1640424061539924,
+          "normalized_spatial": 0.2087699871448408,
+          "normalized_pointer": 0.5481215214960696,
+          "state_loss": 0.7568915086409105
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6426466992880914,
+      "lr": 0.0003,
+      "seconds": 357.2151979811024
+    },
+    {
+      "epoch": 5,
+      "step": 25305,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.43175173600258293,
+          "pointer_mse": 0.1296270367228415,
+          "normalized_spatial": 0.20821940281669712,
+          "normalized_pointer": 0.4331280567102408,
+          "state_loss": 0.641347459526938
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4324088256351811,
+          "pointer_mse": 0.14831115796748184,
+          "normalized_spatial": 0.20853629514042787,
+          "normalized_pointer": 0.49555806614826103,
+          "state_loss": 0.704094361288689
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42932673312820213,
+          "pointer_mse": 0.06067290097674414,
+          "normalized_spatial": 0.20704990514424462,
+          "normalized_pointer": 0.20272881614364194,
+          "state_loss": 0.40977872128788656
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4211155267462274,
+          "pointer_mse": 0.1288791445728077,
+          "normalized_spatial": 0.2030899153012641,
+          "normalized_pointer": 0.43062909444308967,
+          "state_loss": 0.6337190097443538
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4325513240761419,
+          "pointer_mse": 0.129683260291696,
+          "normalized_spatial": 0.20860501736620018,
+          "normalized_pointer": 0.43331591879314346,
+          "state_loss": 0.6419209361593436
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.43242589665500286,
+          "pointer_mse": 0.13078523074385767,
+          "normalized_spatial": 0.20854452792157582,
+          "normalized_pointer": 0.4369979772013551,
+          "state_loss": 0.6455425051229309
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4311128842219173,
+          "pointer_mse": 0.12852950261131116,
+          "normalized_spatial": 0.20791130599816393,
+          "normalized_pointer": 0.4294608216262764,
+          "state_loss": 0.6373721276244404
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.43048963352453473,
+          "pointer_mse": 0.1631631978519433,
+          "normalized_spatial": 0.20761073305961456,
+          "normalized_pointer": 0.5451837872630156,
+          "state_loss": 0.7527945203226302
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4283273460902759,
+          "pointer_mse": 0.16670345778526424,
+          "normalized_spatial": 0.206567934245537,
+          "normalized_pointer": 0.5570130008586869,
+          "state_loss": 0.7635809351042239
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.45156532506391,
+          "pointer_mse": 0.12865648743883126,
+          "normalized_spatial": 0.21777483325966884,
+          "normalized_pointer": 0.42988512116259203,
+          "state_loss": 0.6476599544222609
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.41820762337756756,
+          "pointer_mse": 0.1279014054091037,
+          "normalized_spatial": 0.20168753089286098,
+          "normalized_pointer": 0.42736213505983944,
+          "state_loss": 0.6290496659527004
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.43130843420099924,
+          "pointer_mse": 0.16551398401479928,
+          "normalized_spatial": 0.2080056132040648,
+          "normalized_pointer": 0.5530385640765607,
+          "state_loss": 0.7610441772806256
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.42940186361233296,
+          "pointer_mse": 0.16084162954881298,
+          "normalized_spatial": 0.20708613806060505,
+          "normalized_pointer": 0.5374266372650187,
+          "state_loss": 0.7445127753256238
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.43133567678958057,
+          "pointer_mse": 0.16496886208771133,
+          "normalized_spatial": 0.20801875139217751,
+          "normalized_pointer": 0.5512171261503465,
+          "state_loss": 0.759235877542524
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6413474342505269,
+      "lr": 0.0003,
+      "seconds": 357.85806294810027
+    },
+    {
+      "epoch": 6,
+      "step": 30366,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4297992457754304,
+          "pointer_mse": 0.12963102417080674,
+          "normalized_spatial": 0.2072777821694539,
+          "normalized_pointer": 0.4331413801312807,
+          "state_loss": 0.6404191623007346
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.430456551056565,
+          "pointer_mse": 0.14832124410352415,
+          "normalized_spatial": 0.20759477849325164,
+          "normalized_pointer": 0.49559176736225286,
+          "state_loss": 0.7031865458555044
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42737344704566765,
+          "pointer_mse": 0.06065438109027106,
+          "normalized_spatial": 0.20610790068260407,
+          "normalized_pointer": 0.20266693489848372,
+          "state_loss": 0.4087748355810878
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.41915789057629477,
+          "pointer_mse": 0.1288804281918364,
+          "normalized_spatial": 0.20214581293815678,
+          "normalized_pointer": 0.4306333834512281,
+          "state_loss": 0.6327791963893848
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4305992207005805,
+          "pointer_mse": 0.1296874510028087,
+          "normalized_spatial": 0.2076635832845236,
+          "normalized_pointer": 0.433329921385553,
+          "state_loss": 0.6409935046700765
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4304614195938155,
+          "pointer_mse": 0.1308203950425869,
+          "normalized_spatial": 0.2075971264257192,
+          "normalized_pointer": 0.4371154730938728,
+          "state_loss": 0.6447125995195919
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.42917175302356636,
+          "pointer_mse": 0.12850394608254825,
+          "normalized_spatial": 0.20697516343009542,
+          "normalized_pointer": 0.4293754285638476,
+          "state_loss": 0.636350591993943
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4290564225370936,
+          "pointer_mse": 0.16160323280204905,
+          "normalized_spatial": 0.2069195433989121,
+          "normalized_pointer": 0.539971412995437,
+          "state_loss": 0.7468909563943491
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4269079548685998,
+          "pointer_mse": 0.164918585523392,
+          "normalized_spatial": 0.2058834093950361,
+          "normalized_pointer": 0.5510491350340467,
+          "state_loss": 0.7569325444290829
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44999741361260076,
+          "pointer_mse": 0.12928868007783972,
+          "normalized_spatial": 0.21701868207638994,
+          "normalized_pointer": 0.43199749197753023,
+          "state_loss": 0.6490161740539202
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4165447734985031,
+          "pointer_mse": 0.12563870715744355,
+          "normalized_spatial": 0.20088559408538387,
+          "normalized_pointer": 0.41980168994406736,
+          "state_loss": 0.6206872840294513
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4298905324729996,
+          "pointer_mse": 0.16400086784502274,
+          "normalized_spatial": 0.20732180668648062,
+          "normalized_pointer": 0.5479827278655284,
+          "state_loss": 0.755304534552009
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.42798301975290126,
+          "pointer_mse": 0.15905555266262342,
+          "normalized_spatial": 0.2064018771845834,
+          "normalized_pointer": 0.5314587463804619,
+          "state_loss": 0.7378606235650452
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42989129136924314,
+          "pointer_mse": 0.16358476179938009,
+          "normalized_spatial": 0.20732217267672332,
+          "normalized_pointer": 0.5465923759181955,
+          "state_loss": 0.7539145485949188
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6404191371371316,
+      "lr": 0.0003,
+      "seconds": 357.2097645138856
+    },
+    {
+      "epoch": 7,
+      "step": 35427,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4282434996828442,
+          "pointer_mse": 0.12960372212037394,
+          "normalized_spatial": 0.20652749793126668,
+          "normalized_pointer": 0.43305015468675057,
+          "state_loss": 0.6395776526180172
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42891687851927773,
+          "pointer_mse": 0.14828937315040283,
+          "normalized_spatial": 0.2068522459924783,
+          "normalized_pointer": 0.49548527565851624,
+          "state_loss": 0.7023375216509946
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4257583811649312,
+          "pointer_mse": 0.06064394066967186,
+          "normalized_spatial": 0.20532900849722427,
+          "normalized_pointer": 0.2026320498991835,
+          "state_loss": 0.4079610583964077
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.41760717499313516,
+          "pointer_mse": 0.12892675104285653,
+          "normalized_spatial": 0.20139795474619318,
+          "normalized_pointer": 0.4307881638654909,
+          "state_loss": 0.6321861186116841
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.42904309643422534,
+          "pointer_mse": 0.1296546141239704,
+          "normalized_spatial": 0.20691311666579276,
+          "normalized_pointer": 0.4332202021951801,
+          "state_loss": 0.6401333188609728
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4289037027941589,
+          "pointer_mse": 0.13076852096608607,
+          "normalized_spatial": 0.20684589178151133,
+          "normalized_pointer": 0.4369421441455571,
+          "state_loss": 0.6437880359270685
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4276178744231225,
+          "pointer_mse": 0.12849992910897623,
+          "normalized_spatial": 0.20622577982082574,
+          "normalized_pointer": 0.42936200648770445,
+          "state_loss": 0.6355877863085302
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.42666606258089634,
+          "pointer_mse": 0.162502295261067,
+          "normalized_spatial": 0.20576675284570084,
+          "normalized_pointer": 0.5429754867255816,
+          "state_loss": 0.7487422395712824
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4243856164873158,
+          "pointer_mse": 0.1659294421172537,
+          "normalized_spatial": 0.20466697006739104,
+          "normalized_pointer": 0.5544267510251318,
+          "state_loss": 0.7590937210925228
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4488934397921737,
+          "pointer_mse": 0.12909809151981533,
+          "normalized_spatial": 0.21648627247511573,
+          "normalized_pointer": 0.4313606707259204,
+          "state_loss": 0.6478469432010361
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4143818253729524,
+          "pointer_mse": 0.1238147445774379,
+          "normalized_spatial": 0.1998424766420229,
+          "normalized_pointer": 0.41370721005960326,
+          "state_loss": 0.6135496867016261
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4274850117280926,
+          "pointer_mse": 0.16508146530664225,
+          "normalized_spatial": 0.2061617045926127,
+          "normalized_pointer": 0.5515933718366468,
+          "state_loss": 0.7577550764292595
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4256102358367072,
+          "pointer_mse": 0.15975618516286913,
+          "normalized_spatial": 0.20525756296684036,
+          "normalized_pointer": 0.5337997980697657,
+          "state_loss": 0.7390573610366061
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42748726115971014,
+          "pointer_mse": 0.16463815867077644,
+          "normalized_spatial": 0.2061627894181479,
+          "normalized_pointer": 0.5501121334578829,
+          "state_loss": 0.7562749228760308
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6395776280518091,
+      "lr": 0.0003,
+      "seconds": 355.21004615421407
+    },
+    {
+      "epoch": 8,
+      "step": 40488,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42697787559429573,
+          "pointer_mse": 0.12966366841969862,
+          "normalized_spatial": 0.20591712981937932,
+          "normalized_pointer": 0.4332504556794284,
+          "state_loss": 0.6391675854988077
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42766792697349626,
+          "pointer_mse": 0.14836553718789006,
+          "normalized_spatial": 0.20624991848960048,
+          "normalized_pointer": 0.4957397656351604,
+          "state_loss": 0.7019896841247609
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4244312267125978,
+          "pointer_mse": 0.060644035071007234,
+          "normalized_spatial": 0.2046889663515484,
+          "normalized_pointer": 0.20263236532618062,
+          "state_loss": 0.407321331677729
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4163715060273206,
+          "pointer_mse": 0.12884085843734563,
+          "normalized_spatial": 0.20080203298679694,
+          "normalized_pointer": 0.4305011674313268,
+          "state_loss": 0.6313032004181238
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4277752204382254,
+          "pointer_mse": 0.12972552401437878,
+          "normalized_spatial": 0.20630166253435842,
+          "normalized_pointer": 0.4334571362778421,
+          "state_loss": 0.6397587988122005
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4276399045346857,
+          "pointer_mse": 0.13079896321248533,
+          "normalized_spatial": 0.20623640420583955,
+          "normalized_pointer": 0.4370438620537817,
+          "state_loss": 0.6432802662596213
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4263505201325047,
+          "pointer_mse": 0.1285878341992517,
+          "normalized_spatial": 0.20561457729042518,
+          "normalized_pointer": 0.4296557273185475,
+          "state_loss": 0.6352703046089727
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.42702522799529197,
+          "pointer_mse": 0.1640001862889178,
+          "normalized_spatial": 0.20593996629653782,
+          "normalized_pointer": 0.5479804505545697,
+          "state_loss": 0.7539204168511076
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.42492245684350255,
+          "pointer_mse": 0.16757900952879726,
+          "normalized_spatial": 0.20492587019228234,
+          "normalized_pointer": 0.5599385172849904,
+          "state_loss": 0.7648643874772728
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44752081774476554,
+          "pointer_mse": 0.12911760153972587,
+          "normalized_spatial": 0.2158243028310547,
+          "normalized_pointer": 0.4314258603439497,
+          "state_loss": 0.6472501631750044
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.41482877255487843,
+          "pointer_mse": 0.12435103915318721,
+          "normalized_spatial": 0.20005802429950978,
+          "normalized_pointer": 0.41549915280003014,
+          "state_loss": 0.6155571770995399
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.42783832502465285,
+          "pointer_mse": 0.16664346276463315,
+          "normalized_spatial": 0.20633209576300637,
+          "normalized_pointer": 0.5568125370715389,
+          "state_loss": 0.7631446328345453
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.42594114040174025,
+          "pointer_mse": 0.16123008107704645,
+          "normalized_spatial": 0.20541714715649162,
+          "normalized_pointer": 0.5387245860556682,
+          "state_loss": 0.7441417332121598
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42786840723472114,
+          "pointer_mse": 0.16615471256481773,
+          "normalized_spatial": 0.20634660340546268,
+          "normalized_pointer": 0.5551794562759375,
+          "state_loss": 0.7615260596814002
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6391675608046035,
+      "lr": 0.0003,
+      "seconds": 358.36028347397223
+    },
+    {
+      "epoch": 9,
+      "step": 45549,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42587329597441925,
+          "pointer_mse": 0.12968632042061556,
+          "normalized_spatial": 0.20538442806131899,
+          "normalized_pointer": 0.4333261437255783,
+          "state_loss": 0.6387105717868973
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42657135495067744,
+          "pointer_mse": 0.14837498852536543,
+          "normalized_spatial": 0.2057210785274249,
+          "normalized_pointer": 0.495771345771045,
+          "state_loss": 0.7014924242984699
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42329709489022344,
+          "pointer_mse": 0.060715404393278063,
+          "normalized_spatial": 0.20414201255593287,
+          "normalized_pointer": 0.20287083452709265,
+          "state_loss": 0.40701284708302554
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.41525018724782836,
+          "pointer_mse": 0.1287583382823665,
+          "normalized_spatial": 0.20026125849265194,
+          "normalized_pointer": 0.43022543950242287,
+          "state_loss": 0.6304866979950748
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4266718992020519,
+          "pointer_mse": 0.12975608244130696,
+          "normalized_spatial": 0.20576956765261448,
+          "normalized_pointer": 0.43355924238476345,
+          "state_loss": 0.639328810037378
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4265280724620894,
+          "pointer_mse": 0.1307804391358176,
+          "normalized_spatial": 0.20570020483271864,
+          "normalized_pointer": 0.4369819668077568,
+          "state_loss": 0.6426821716404755
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4252528131212825,
+          "pointer_mse": 0.1286495056985499,
+          "normalized_spatial": 0.2050851899613537,
+          "normalized_pointer": 0.4298617927916212,
+          "state_loss": 0.6349469827529749
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4247814505608852,
+          "pointer_mse": 0.16355192822139092,
+          "normalized_spatial": 0.20485786758450633,
+          "normalized_pointer": 0.5464826677570833,
+          "state_loss": 0.7513405353415896
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4225137162198202,
+          "pointer_mse": 0.1670562719119769,
+          "normalized_spatial": 0.20376421525871546,
+          "normalized_pointer": 0.5581918729593406,
+          "state_loss": 0.761956088218056
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44688492704985394,
+          "pointer_mse": 0.12939529136517142,
+          "normalized_spatial": 0.21551763404501326,
+          "normalized_pointer": 0.4323537165806127,
+          "state_loss": 0.647871350625626
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.41238482859956116,
+          "pointer_mse": 0.1284534540810004,
+          "normalized_spatial": 0.19887939197806245,
+          "normalized_pointer": 0.4292067175984292,
+          "state_loss": 0.6280861095764917
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4256078920249734,
+          "pointer_mse": 0.16589182649741696,
+          "normalized_spatial": 0.2052564326249359,
+          "normalized_pointer": 0.5543010644343269,
+          "state_loss": 0.7595574970592628
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4237118365407801,
+          "pointer_mse": 0.16104466631179717,
+          "normalized_spatial": 0.20434202856421038,
+          "normalized_pointer": 0.5381050522069579,
+          "state_loss": 0.7424470807711683
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42561337257652243,
+          "pointer_mse": 0.16550202081774162,
+          "normalized_spatial": 0.20525907571140317,
+          "normalized_pointer": 0.5529985909627364,
+          "state_loss": 0.7582576666741396
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.638710546820516,
+      "lr": 0.0003,
+      "seconds": 357.04123442294076
+    },
+    {
+      "epoch": 10,
+      "step": 50610,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4248940185191252,
+          "pointer_mse": 0.12951915698943953,
+          "normalized_spatial": 0.20491215534084067,
+          "normalized_pointer": 0.43276759379703905,
+          "state_loss": 0.6376797491378797
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42560030597043536,
+          "pointer_mse": 0.14817866201905985,
+          "normalized_spatial": 0.20525277412489076,
+          "normalized_pointer": 0.49511535208094265,
+          "state_loss": 0.7003681262058334
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42228745007762714,
+          "pointer_mse": 0.06065586789381181,
+          "normalized_spatial": 0.20365509467603693,
+          "normalized_pointer": 0.20267190281524397,
+          "state_loss": 0.4063269974912809
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4142607933088329,
+          "pointer_mse": 0.12889697688775337,
+          "normalized_spatial": 0.19978410693088763,
+          "normalized_pointer": 0.430688678277715,
+          "state_loss": 0.6304727852086026
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4256933822639233,
+          "pointer_mse": 0.12956593002454286,
+          "normalized_spatial": 0.20529766170409516,
+          "normalized_pointer": 0.4329238784295734,
+          "state_loss": 0.6382215401336686
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4255452953631845,
+          "pointer_mse": 0.130774653387367,
+          "normalized_spatial": 0.2052262443513306,
+          "normalized_pointer": 0.4369626346526263,
+          "state_loss": 0.6421888790039569
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4242768520172832,
+          "pointer_mse": 0.12832941667078382,
+          "normalized_spatial": 0.20461451660603952,
+          "normalized_pointer": 0.42879226638667045,
+          "state_loss": 0.6334067829927099
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.42447305612620856,
+          "pointer_mse": 0.16093369079755387,
+          "normalized_spatial": 0.2047091392768569,
+          "normalized_pointer": 0.5377342452361145,
+          "state_loss": 0.7424433845129714
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.422293864274713,
+          "pointer_mse": 0.16419739435927475,
+          "normalized_spatial": 0.2036581880284786,
+          "normalized_pointer": 0.5486393898502655,
+          "state_loss": 0.7522975778787441
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4457135140503339,
+          "pointer_mse": 0.12912255946830659,
+          "normalized_spatial": 0.21495270078621492,
+          "normalized_pointer": 0.4314424264710923,
+          "state_loss": 0.6463951272573072
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.41242453781496574,
+          "pointer_mse": 0.1264275311797607,
+          "normalized_spatial": 0.198898542402782,
+          "normalized_pointer": 0.4224374195303503,
+          "state_loss": 0.6213359619331323
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4252762906802914,
+          "pointer_mse": 0.1632341014387401,
+          "normalized_spatial": 0.20509651240179522,
+          "normalized_pointer": 0.5454207002831654,
+          "state_loss": 0.7505172126849606
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.42338981995490993,
+          "pointer_mse": 0.1584910674627368,
+          "normalized_spatial": 0.20418673074924906,
+          "normalized_pointer": 0.5295726091682741,
+          "state_loss": 0.7337593399175232
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4253155731483297,
+          "pointer_mse": 0.16283350894685603,
+          "normalized_spatial": 0.2051154570205519,
+          "normalized_pointer": 0.5440821843999902,
+          "state_loss": 0.7491976414205421
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6376797243293728,
+      "lr": 0.0003,
+      "seconds": 355.27192483795807
+    },
+    {
+      "epoch": 11,
+      "step": 55671,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42402157867498697,
+          "pointer_mse": 0.12969081096041019,
+          "normalized_spatial": 0.20449140682220848,
+          "normalized_pointer": 0.4333411481476803,
+          "state_loss": 0.6378325549698888
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42472306082738526,
+          "pointer_mse": 0.1484126704747955,
+          "normalized_spatial": 0.2048297081715239,
+          "normalized_pointer": 0.49589725399160084,
+          "state_loss": 0.7007269621631247
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42143274428847216,
+          "pointer_mse": 0.06059740134958307,
+          "normalized_spatial": 0.20324289869820591,
+          "normalized_pointer": 0.20247654618807287,
+          "state_loss": 0.40571944488627876
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.41341117619112533,
+          "pointer_mse": 0.1290730324347935,
+          "normalized_spatial": 0.19937436504887499,
+          "normalized_pointer": 0.431276939792368,
+          "state_loss": 0.630651304841243
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4248192266976306,
+          "pointer_mse": 0.12973725310246267,
+          "normalized_spatial": 0.2048760857501278,
+          "normalized_pointer": 0.43349632715389075,
+          "state_loss": 0.6383724129040186
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4246751698286761,
+          "pointer_mse": 0.13088447013885368,
+          "normalized_spatial": 0.20480661194672617,
+          "normalized_pointer": 0.43732956980263954,
+          "state_loss": 0.6421361817493657
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4234022190744781,
+          "pointer_mse": 0.1285596691636898,
+          "normalized_spatial": 0.20419271042936765,
+          "normalized_pointer": 0.42956161834692774,
+          "state_loss": 0.6337543287762955
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4237435733643817,
+          "pointer_mse": 0.16028813129355832,
+          "normalized_spatial": 0.20435733417136046,
+          "normalized_pointer": 0.5355772111749697,
+          "state_loss": 0.7399345453463302
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4215838304416011,
+          "pointer_mse": 0.1631956703801076,
+          "normalized_spatial": 0.20331576248995262,
+          "normalized_pointer": 0.545292289033756,
+          "state_loss": 0.7486080515237087
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4447944636963946,
+          "pointer_mse": 0.1319485146653955,
+          "normalized_spatial": 0.21450947357970157,
+          "normalized_pointer": 0.440884904782792,
+          "state_loss": 0.6553943783624936
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4115513599469882,
+          "pointer_mse": 0.11818291012103818,
+          "normalized_spatial": 0.19847743795996872,
+          "normalized_pointer": 0.39488933397847586,
+          "state_loss": 0.5933667719384446
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.42455638759220793,
+          "pointer_mse": 0.16309514603839298,
+          "normalized_spatial": 0.20474932725211992,
+          "normalized_pointer": 0.5449564029880694,
+          "state_loss": 0.7497057302401893
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4226181652544498,
+          "pointer_mse": 0.15718976944228824,
+          "normalized_spatial": 0.20381458753009696,
+          "normalized_pointer": 0.5252245295002734,
+          "state_loss": 0.7290391170303704
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42461889078321763,
+          "pointer_mse": 0.16269796828899058,
+          "normalized_spatial": 0.20477947044789876,
+          "normalized_pointer": 0.5436292969219557,
+          "state_loss": 0.7484087673698545
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6378325304512872,
+      "lr": 0.0003,
+      "seconds": 357.88548800791614
+    },
+    {
+      "epoch": 12,
+      "step": 60732,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42321684627609457,
+          "pointer_mse": 0.12964863016418515,
+          "normalized_spatial": 0.20410331133688167,
+          "normalized_pointer": 0.4332002077485065,
+          "state_loss": 0.6373035190853882
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4239185758797262,
+          "pointer_mse": 0.1483229878560844,
+          "normalized_spatial": 0.20444173202363972,
+          "normalized_pointer": 0.49559759383315655,
+          "state_loss": 0.7000393258567963
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.42062709866568704,
+          "pointer_mse": 0.060730527011339464,
+          "normalized_spatial": 0.20285436279557967,
+          "normalized_pointer": 0.2029213643420055,
+          "state_loss": 0.40577572713758514
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4125955343006925,
+          "pointer_mse": 0.12868594126676328,
+          "normalized_spatial": 0.1989810082811394,
+          "normalized_pointer": 0.4299835364282449,
+          "state_loss": 0.6289645447093843
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4240153144310912,
+          "pointer_mse": 0.12972100130153055,
+          "normalized_spatial": 0.2044883857871684,
+          "normalized_pointer": 0.43344202435461576,
+          "state_loss": 0.6379304101417842
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.42386424813738693,
+          "pointer_mse": 0.13080636896648246,
+          "normalized_spatial": 0.2044155315729571,
+          "normalized_pointer": 0.43706860719891766,
+          "state_loss": 0.6414841387718748
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4226033518064778,
+          "pointer_mse": 0.1285515274294907,
+          "normalized_spatial": 0.2038074435002456,
+          "normalized_pointer": 0.4295344140413981,
+          "state_loss": 0.6333418575416436
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4226810515751274,
+          "pointer_mse": 0.16347696095723294,
+          "normalized_spatial": 0.20384491549648354,
+          "normalized_pointer": 0.5462321766075321,
+          "state_loss": 0.7500770921040156
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4204738502014145,
+          "pointer_mse": 0.16724359652286544,
+          "normalized_spatial": 0.20278045619358465,
+          "normalized_pointer": 0.5588177882524722,
+          "state_loss": 0.7615982444460568
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4441945167049864,
+          "pointer_mse": 0.12676378024649138,
+          "normalized_spatial": 0.21422013923809757,
+          "normalized_pointer": 0.42356094212660533,
+          "state_loss": 0.6377810813647029
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4105991329215154,
+          "pointer_mse": 0.12793773293745617,
+          "normalized_spatial": 0.19801821075586853,
+          "normalized_pointer": 0.42748351769850945,
+          "state_loss": 0.625501728454378
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4234865128187016,
+          "pointer_mse": 0.16584624282521807,
+          "normalized_spatial": 0.20423336247919124,
+          "normalized_pointer": 0.5541487538681336,
+          "state_loss": 0.7583821163473248
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4216768392840592,
+          "pointer_mse": 0.161208069971239,
+          "normalized_spatial": 0.20336061753978427,
+          "normalized_pointer": 0.5386510394582495,
+          "state_loss": 0.7420116569980338
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42346210557929165,
+          "pointer_mse": 0.16524165394633933,
+          "normalized_spatial": 0.20422159168502746,
+          "normalized_pointer": 0.5521286166125295,
+          "state_loss": 0.7563502082975571
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6373034941289406,
+      "lr": 0.0003,
+      "seconds": 356.4734769088682
+    },
+    {
+      "epoch": 13,
+      "step": 65793,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4225198757399012,
+          "pointer_mse": 0.12968174057243498,
+          "normalized_spatial": 0.20376718578896688,
+          "normalized_pointer": 0.4333108408937568,
+          "state_loss": 0.6370780266827237
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.42323574886669124,
+          "pointer_mse": 0.1483746665902539,
+          "normalized_spatial": 0.20411242742327465,
+          "normalized_pointer": 0.4957702700762457,
+          "state_loss": 0.6998826974995204
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4198779311648613,
+          "pointer_mse": 0.060695110628884094,
+          "normalized_spatial": 0.20249306439971015,
+          "normalized_pointer": 0.20280302615194568,
+          "state_loss": 0.40529609055165583
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.41190314010335793,
+          "pointer_mse": 0.12875755820918555,
+          "normalized_spatial": 0.1986470897481937,
+          "normalized_pointer": 0.43022283301237657,
+          "state_loss": 0.6288699227605703
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.42331799986387286,
+          "pointer_mse": 0.12975121694109576,
+          "normalized_spatial": 0.20415209432461198,
+          "normalized_pointer": 0.4335429850922674,
+          "state_loss": 0.6376950794168794
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.42317375784609895,
+          "pointer_mse": 0.13085587744308377,
+          "normalized_spatial": 0.20408253123013545,
+          "normalized_pointer": 0.4372340318726828,
+          "state_loss": 0.6413165631028183
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.42190024042539515,
+          "pointer_mse": 0.12856909861110632,
+          "normalized_spatial": 0.20346835642849892,
+          "normalized_pointer": 0.42959312534067395,
+          "state_loss": 0.6330614817691729
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.42228338366546553,
+          "pointer_mse": 0.1621887226371683,
+          "normalized_spatial": 0.2036531335816364,
+          "normalized_pointer": 0.5419277338442351,
+          "state_loss": 0.7455808674258715
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4200937198017477,
+          "pointer_mse": 0.1657270865703458,
+          "normalized_spatial": 0.20259713203247318,
+          "normalized_pointer": 0.5537506122579998,
+          "state_loss": 0.756347744290473
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44362591169178767,
+          "pointer_mse": 0.12770049242865247,
+          "normalized_spatial": 0.2139459200829345,
+          "normalized_pointer": 0.4266908163983108,
+          "state_loss": 0.6406367364812453
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4101539396939157,
+          "pointer_mse": 0.1294877381697923,
+          "normalized_spatial": 0.19780350897181298,
+          "normalized_pointer": 0.4326626128251526,
+          "state_loss": 0.6304661217969656
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4230920132635688,
+          "pointer_mse": 0.16436878826832668,
+          "normalized_spatial": 0.2040431085556246,
+          "normalized_pointer": 0.5492120752455072,
+          "state_loss": 0.7532551838011318
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.42118927100006226,
+          "pointer_mse": 0.15996356574925077,
+          "normalized_spatial": 0.20312547968517794,
+          "normalized_pointer": 0.5344927272043796,
+          "state_loss": 0.7376182068895575
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4231343601830014,
+          "pointer_mse": 0.16391940021665968,
+          "normalized_spatial": 0.2040635310566596,
+          "normalized_pointer": 0.5477105167863449,
+          "state_loss": 0.7517740478430044
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6370780017518383,
+      "lr": 0.0003,
+      "seconds": 358.24769017705694
+    },
+    {
+      "epoch": 14,
+      "step": 70854,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42185773901732493,
+          "pointer_mse": 0.12968937770488892,
+          "normalized_spatial": 0.20344785942276786,
+          "normalized_pointer": 0.4333363591530817,
+          "state_loss": 0.6367842185758495
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4225623911587327,
+          "pointer_mse": 0.1483996529538941,
+          "normalized_spatial": 0.2037876895516189,
+          "normalized_pointer": 0.4958537580229067,
+          "state_loss": 0.6996414475745256
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.41925720572083147,
+          "pointer_mse": 0.06063872006495118,
+          "normalized_spatial": 0.20219370930628155,
+          "normalized_pointer": 0.20261460608163828,
+          "state_loss": 0.40480831538791984
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.411242828194254,
+          "pointer_mse": 0.12892933889154645,
+          "normalized_spatial": 0.19832864342841897,
+          "normalized_pointer": 0.4307968107489071,
+          "state_loss": 0.629125454177326
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4226557259590493,
+          "pointer_mse": 0.12974651441176854,
+          "normalized_spatial": 0.20383270180000934,
+          "normalized_pointer": 0.43352727234097255,
+          "state_loss": 0.6373599741409819
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.42250434070701126,
+          "pointer_mse": 0.13091495540497794,
+          "normalized_spatial": 0.20375969376287564,
+          "normalized_pointer": 0.43743143145440994,
+          "state_loss": 0.6411911252172856
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.42124500281067345,
+          "pointer_mse": 0.1285279891052496,
+          "normalized_spatial": 0.20315235727096556,
+          "normalized_pointer": 0.4294557644873042,
+          "state_loss": 0.6326081217582697
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.42116929990622926,
+          "pointer_mse": 0.16267262511804806,
+          "normalized_spatial": 0.20311584829545848,
+          "normalized_pointer": 0.543544616760635,
+          "state_loss": 0.7466604650560935
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4189393975573403,
+          "pointer_mse": 0.16609416622956144,
+          "normalized_spatial": 0.20204044107249264,
+          "normalized_pointer": 0.5549771503589508,
+          "state_loss": 0.7570175914314434
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4429040301384392,
+          "pointer_mse": 0.12932306024844312,
+          "normalized_spatial": 0.21359778078572111,
+          "normalized_pointer": 0.4321123678310503,
+          "state_loss": 0.6457101486167713
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40932751090085806,
+          "pointer_mse": 0.12665541604662142,
+          "normalized_spatial": 0.19740495004219707,
+          "normalized_pointer": 0.42319886044601435,
+          "state_loss": 0.6206038104882114
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4219587525065874,
+          "pointer_mse": 0.16507377238947651,
+          "normalized_spatial": 0.2034965748456759,
+          "normalized_pointer": 0.5515676671816099,
+          "state_loss": 0.7550642420272857
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4201174728056582,
+          "pointer_mse": 0.1602213111957263,
+          "normalized_spatial": 0.20260858731076606,
+          "normalized_pointer": 0.5353539424815331,
+          "state_loss": 0.7379625297922991
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4219873876511179,
+          "pointer_mse": 0.1645792026131872,
+          "normalized_spatial": 0.2035103846168859,
+          "normalized_pointer": 0.5499151411999366,
+          "state_loss": 0.7534255258168224
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6367841944183916,
+      "lr": 0.0003,
+      "seconds": 363.2511960819829
+    },
+    {
+      "epoch": 15,
+      "step": 75915,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.42125030072314823,
+          "pointer_mse": 0.12956226996253697,
+          "normalized_spatial": 0.20315491227672391,
+          "normalized_pointer": 0.4329116489164709,
+          "state_loss": 0.6360665611931948
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4219607790541741,
+          "pointer_mse": 0.1482375276612564,
+          "normalized_spatial": 0.20349755218170748,
+          "normalized_pointer": 0.4953120422302832,
+          "state_loss": 0.6988095944119906
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4186282657534132,
+          "pointer_mse": 0.060640845315913836,
+          "normalized_spatial": 0.20189039262332883,
+          "normalized_pointer": 0.20262170726857232,
+          "state_loss": 0.4045120998919012
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4106349142798369,
+          "pointer_mse": 0.12888040589154684,
+          "normalized_spatial": 0.1980354669066617,
+          "normalized_pointer": 0.4306333089383693,
+          "state_loss": 0.628668775845031
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.422048323420118,
+          "pointer_mse": 0.12961352980199775,
+          "normalized_spatial": 0.20353977189752281,
+          "normalized_pointer": 0.43308292548974003,
+          "state_loss": 0.6366226973872628
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.42189699330122094,
+          "pointer_mse": 0.1308215298626578,
+          "normalized_spatial": 0.20346679044925658,
+          "normalized_pointer": 0.43711926491403963,
+          "state_loss": 0.6405860553632963
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.42063747838835025,
+          "pointer_mse": 0.1283689632534829,
+          "normalized_spatial": 0.20285936858820103,
+          "normalized_pointer": 0.4289244049817277,
+          "state_loss": 0.6317837735699288
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4205738306880331,
+          "pointer_mse": 0.16215753573069938,
+          "normalized_spatial": 0.2028286734339131,
+          "normalized_pointer": 0.5418235277732241,
+          "state_loss": 0.7446522012071372
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.41832344243050357,
+          "pointer_mse": 0.16570191607691817,
+          "normalized_spatial": 0.20174338654328733,
+          "normalized_pointer": 0.5536665090710385,
+          "state_loss": 0.7554098956143258
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4425082358961832,
+          "pointer_mse": 0.12761066388952094,
+          "normalized_spatial": 0.21340690247791427,
+          "normalized_pointer": 0.42639066867006836,
+          "state_loss": 0.6397975711479826
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40861564736907224,
+          "pointer_mse": 0.12647112067632316,
+          "normalized_spatial": 0.1970616421012777,
+          "normalized_pointer": 0.42258306687689456,
+          "state_loss": 0.6196447089781723
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.42137104290929717,
+          "pointer_mse": 0.1645366300676578,
+          "normalized_spatial": 0.2032131421894221,
+          "normalized_pointer": 0.5497728918329795,
+          "state_loss": 0.7529860340224016
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41947946629198896,
+          "pointer_mse": 0.15978682214426262,
+          "normalized_spatial": 0.20230089813619706,
+          "normalized_pointer": 0.5339021666538969,
+          "state_loss": 0.7362030647900939
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.42142500299606744,
+          "pointer_mse": 0.16400142407570575,
+          "normalized_spatial": 0.20323916533213662,
+          "normalized_pointer": 0.5479845864215898,
+          "state_loss": 0.7512237517537264
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6360665364480953,
+      "lr": 0.00015,
+      "seconds": 357.9554198109545
+    },
+    {
+      "epoch": 16,
+      "step": 80976,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41940653148229656,
+          "pointer_mse": 0.12844612591523294,
+          "normalized_spatial": 0.20226572412008467,
+          "normalized_pointer": 0.42918223170198083,
+          "state_loss": 0.6314479558220655
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4201485271183792,
+          "pointer_mse": 0.14681774560040825,
+          "normalized_spatial": 0.20262356376577587,
+          "normalized_pointer": 0.49056806704953404,
+          "state_loss": 0.6931916308153099
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.41666818124663174,
+          "pointer_mse": 0.060645283635286755,
+          "normalized_spatial": 0.2009451095093546,
+          "normalized_pointer": 0.2026365372044688,
+          "state_loss": 0.4035816467138234
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4088399780644711,
+          "pointer_mse": 0.12875223919638049,
+          "normalized_spatial": 0.1971698292827859,
+          "normalized_pointer": 0.4302050603799218,
+          "state_loss": 0.6273748896627077
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.42020088310587606,
+          "pointer_mse": 0.12842311353151012,
+          "normalized_spatial": 0.20264881330513246,
+          "normalized_pointer": 0.42910533949419666,
+          "state_loss": 0.6317541527993291
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4200716848596559,
+          "pointer_mse": 0.12971812883485515,
+          "normalized_spatial": 0.2025865053178572,
+          "normalized_pointer": 0.4334324264656218,
+          "state_loss": 0.636018931783479
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4187762152245672,
+          "pointer_mse": 0.12724074359679663,
+          "normalized_spatial": 0.20196174369840716,
+          "normalized_pointer": 0.42515463904557005,
+          "state_loss": 0.6271163827439772
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4190449333209701,
+          "pointer_mse": 0.1611598397160656,
+          "normalized_spatial": 0.20209133743687616,
+          "normalized_pointer": 0.5384898857574012,
+          "state_loss": 0.7405812231942773
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.41687391821038666,
+          "pointer_mse": 0.1645104934087214,
+          "normalized_spatial": 0.201044329556799,
+          "normalized_pointer": 0.5496855603581557,
+          "state_loss": 0.7507298899149547
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44020569302064566,
+          "pointer_mse": 0.12850121045020793,
+          "normalized_spatial": 0.2122964631616925,
+          "normalized_pointer": 0.42936628788494763,
+          "state_loss": 0.6416627510466402
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40649639570913393,
+          "pointer_mse": 0.12662157554085515,
+          "normalized_spatial": 0.1960395979998777,
+          "normalized_pointer": 0.42308578779642525,
+          "state_loss": 0.6191253857963029
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4198815024950925,
+          "pointer_mse": 0.16346239066107962,
+          "normalized_spatial": 0.20249478673267604,
+          "normalized_pointer": 0.5461834922881329,
+          "state_loss": 0.748678279020809
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41795412559254547,
+          "pointer_mse": 0.15885357447110174,
+          "normalized_spatial": 0.2015652774008395,
+          "normalized_pointer": 0.5307838684861328,
+          "state_loss": 0.7323491458869723
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.41989333933196704,
+          "pointer_mse": 0.1629536015732597,
+          "normalized_spatial": 0.20250049524268246,
+          "normalized_pointer": 0.5444834547461654,
+          "state_loss": 0.7469839499888479
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6314479317440918,
+      "lr": 0.00015,
+      "seconds": 358.62847503996454
+    },
+    {
+      "epoch": 17,
+      "step": 86037,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4190610353843425,
+          "pointer_mse": 0.12841633902859592,
+          "normalized_spatial": 0.20209910292277913,
+          "normalized_pointer": 0.4290827035738163,
+          "state_loss": 0.6311818064965954
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4198151610627591,
+          "pointer_mse": 0.14677497159940892,
+          "normalized_spatial": 0.20246279248165033,
+          "normalized_pointer": 0.49042514455127334,
+          "state_loss": 0.6928879370329237
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4162779189766563,
+          "pointer_mse": 0.06066342596271132,
+          "normalized_spatial": 0.20075689908651176,
+          "normalized_pointer": 0.2026971568963191,
+          "state_loss": 0.40345405598283085
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4084955629785877,
+          "pointer_mse": 0.12875042089076527,
+          "normalized_spatial": 0.1970037294213987,
+          "normalized_pointer": 0.4301989848018824,
+          "state_loss": 0.6272027142232811
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4198553057417172,
+          "pointer_mse": 0.12839122407775724,
+          "normalized_spatial": 0.202482152915858,
+          "normalized_pointer": 0.4289987859735522,
+          "state_loss": 0.6314809388894101
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4197180758605804,
+          "pointer_mse": 0.12965973754796914,
+          "normalized_spatial": 0.2024159715400436,
+          "normalized_pointer": 0.4332373212988515,
+          "state_loss": 0.6356532928388952
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41843840711805724,
+          "pointer_mse": 0.1272380629673526,
+          "normalized_spatial": 0.20179883016190267,
+          "normalized_pointer": 0.4251456821500704,
+          "state_loss": 0.6269445123119731
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4185977790671654,
+          "pointer_mse": 0.16128389566764367,
+          "normalized_spatial": 0.2018756899155571,
+          "normalized_pointer": 0.5389043989221605,
+          "state_loss": 0.7407800888377176
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.41639425884042397,
+          "pointer_mse": 0.1645595023744531,
+          "normalized_spatial": 0.20081300590656015,
+          "normalized_pointer": 0.5498493159960645,
+          "state_loss": 0.7506623219026246
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44007536426873445,
+          "pointer_mse": 0.12935674506627717,
+          "normalized_spatial": 0.2122336099693833,
+          "normalized_pointer": 0.43222492027425935,
+          "state_loss": 0.6444585302436426
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4062605537787205,
+          "pointer_mse": 0.12743882377858923,
+          "normalized_spatial": 0.19592585933523562,
+          "normalized_pointer": 0.4258164923624524,
+          "state_loss": 0.621742351697688
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4194202607530617,
+          "pointer_mse": 0.16354023379358062,
+          "normalized_spatial": 0.20227234528757854,
+          "normalized_pointer": 0.5464435926928076,
+          "state_loss": 0.7487159379803862
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4175147095552775,
+          "pointer_mse": 0.15897600198792172,
+          "normalized_spatial": 0.20135336176220156,
+          "normalized_pointer": 0.5311929404960213,
+          "state_loss": 0.7325463022582228
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4194401664653004,
+          "pointer_mse": 0.16307892408520516,
+          "normalized_spatial": 0.20228194514594472,
+          "normalized_pointer": 0.5449021999202687,
+          "state_loss": 0.7471841450662133
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.631181782042767,
+      "lr": 0.00015,
+      "seconds": 357.78918177401647
+    },
+    {
+      "epoch": 18,
+      "step": 91098,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.418765004207704,
+          "pointer_mse": 0.1284148743569577,
+          "normalized_spatial": 0.2019563370004334,
+          "normalized_pointer": 0.42907780960727643,
+          "state_loss": 0.6310341466077098
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.419521001581934,
+          "pointer_mse": 0.14679447105672044,
+          "normalized_spatial": 0.20232092921551187,
+          "normalized_pointer": 0.49049029887606366,
+          "state_loss": 0.6928112280915755
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4159749802679214,
+          "pointer_mse": 0.060584592739752335,
+          "normalized_spatial": 0.2006108018927706,
+          "normalized_pointer": 0.20243374826238236,
+          "state_loss": 0.40304455015515295
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4081883978311185,
+          "pointer_mse": 0.12886844560664526,
+          "normalized_spatial": 0.19685559395780036,
+          "normalized_pointer": 0.4305933455550498,
+          "state_loss": 0.6274489395128502
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.41956011157289547,
+          "pointer_mse": 0.12838077666735623,
+          "normalized_spatial": 0.20233979065435068,
+          "normalized_pointer": 0.4289638776189446,
+          "state_loss": 0.6313036682732953
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41941996877566073,
+          "pointer_mse": 0.12971690164184246,
+          "normalized_spatial": 0.20227220447665642,
+          "normalized_pointer": 0.4334283259960112,
+          "state_loss": 0.6357005304726676
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41814434312490417,
+          "pointer_mse": 0.12718104018636642,
+          "normalized_spatial": 0.20165701294627053,
+          "normalized_pointer": 0.42495514962737174,
+          "state_loss": 0.6266121625736423
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.41902338814887763,
+          "pointer_mse": 0.16039052733147768,
+          "normalized_spatial": 0.20208094692192835,
+          "normalized_pointer": 0.5359193511948305,
+          "state_loss": 0.7380002981167588
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4168218367061333,
+          "pointer_mse": 0.16349905047354643,
+          "normalized_spatial": 0.20101921239151824,
+          "normalized_pointer": 0.5463059852011435,
+          "state_loss": 0.7473251975926617
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44048178372580493,
+          "pointer_mse": 0.13009193064758828,
+          "normalized_spatial": 0.21242961246245448,
+          "normalized_pointer": 0.43468142556979816,
+          "state_loss": 0.6471110380322527
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4066176550979374,
+          "pointer_mse": 0.12611612962449298,
+          "normalized_spatial": 0.19609807734209492,
+          "normalized_pointer": 0.4213969209283647,
+          "state_loss": 0.6174949982704596
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4198504370189403,
+          "pointer_mse": 0.16267548717861,
+          "normalized_spatial": 0.20247980489391726,
+          "normalized_pointer": 0.5435541798792616,
+          "state_loss": 0.7460339847731788
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4179158579198872,
+          "pointer_mse": 0.15797172089488584,
+          "normalized_spatial": 0.2015468221839089,
+          "normalized_pointer": 0.5278372954915959,
+          "state_loss": 0.7293841176755047
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4198848005492035,
+          "pointer_mse": 0.16227182122660466,
+          "normalized_spatial": 0.20249637727372127,
+          "normalized_pointer": 0.5422053945195685,
+          "state_loss": 0.7447017717932898
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6310341213316543,
+      "lr": 0.00015,
+      "seconds": 356.4465006249957
+    },
+    {
+      "epoch": 19,
+      "step": 96159,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41850511791713213,
+          "pointer_mse": 0.12844379561139638,
+          "normalized_spatial": 0.20183100254613764,
+          "normalized_pointer": 0.4291744453635919,
+          "state_loss": 0.6310054479097296
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.419261183585077,
+          "pointer_mse": 0.14680805665420624,
+          "normalized_spatial": 0.20219562769698765,
+          "normalized_pointer": 0.49053569298200816,
+          "state_loss": 0.6927313206789958
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4157148419379825,
+          "pointer_mse": 0.0606701105532392,
+          "normalized_spatial": 0.20048534588832903,
+          "normalized_pointer": 0.20271949238880924,
+          "state_loss": 0.40320483827713827
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4079265920354839,
+          "pointer_mse": 0.12864532071467463,
+          "normalized_spatial": 0.1967293337904975,
+          "normalized_pointer": 0.4298478093358616,
+          "state_loss": 0.6265771431263591
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4193003695831095,
+          "pointer_mse": 0.1284286457525303,
+          "normalized_spatial": 0.20221452579149132,
+          "normalized_pointer": 0.42912382452787745,
+          "state_loss": 0.6313383503193688
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41916199812000615,
+          "pointer_mse": 0.1296597225033482,
+          "normalized_spatial": 0.20214779386892626,
+          "normalized_pointer": 0.43323727102965154,
+          "state_loss": 0.6353850648985778
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4178826415299628,
+          "pointer_mse": 0.1272915523630041,
+          "normalized_spatial": 0.2015308030314723,
+          "normalized_pointer": 0.4253244084295477,
+          "state_loss": 0.62685521146102
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4187799942280565,
+          "pointer_mse": 0.16123977527971292,
+          "normalized_spatial": 0.20196356618523043,
+          "normalized_pointer": 0.5387569776868313,
+          "state_loss": 0.7407205438720617
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4166224305923813,
+          "pointer_mse": 0.1646627337135998,
+          "normalized_spatial": 0.20092304550100873,
+          "normalized_pointer": 0.550194247041675,
+          "state_loss": 0.7511172925426837
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4398096431737112,
+          "pointer_mse": 0.12787639585026625,
+          "normalized_spatial": 0.2121054615843095,
+          "normalized_pointer": 0.4272785696101285,
+          "state_loss": 0.639384031194438
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4066345686672114,
+          "pointer_mse": 0.12848461469431885,
+          "normalized_spatial": 0.19610623419011675,
+          "normalized_pointer": 0.42931083581507395,
+          "state_loss": 0.6254170700051906
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.41958968926544615,
+          "pointer_mse": 0.16342345265207253,
+          "normalized_spatial": 0.20235405498490466,
+          "normalized_pointer": 0.5460533871449484,
+          "state_loss": 0.7484074421298531
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41772106927292213,
+          "pointer_mse": 0.15914638403735282,
+          "normalized_spatial": 0.2014528821429908,
+          "normalized_pointer": 0.5317622449238173,
+          "state_loss": 0.7332151270668081
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.41960360252649437,
+          "pointer_mse": 0.16286796846821525,
+          "normalized_spatial": 0.20236076488475016,
+          "normalized_pointer": 0.5441973253913978,
+          "state_loss": 0.746558090276148
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6310054240858628,
+      "lr": 0.00015,
+      "seconds": 354.97511017601937
+    },
+    {
+      "epoch": 20,
+      "step": 101220,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41824100950570653,
+          "pointer_mse": 0.1284377835365242,
+          "normalized_spatial": 0.2017036319043539,
+          "normalized_pointer": 0.4291543569748421,
+          "state_loss": 0.630857988879196
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.41899223379568445,
+          "pointer_mse": 0.14681973072234694,
+          "normalized_spatial": 0.2020659222207492,
+          "normalized_pointer": 0.490574700017697,
+          "state_loss": 0.6926406222384462
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.41546860073203934,
+          "pointer_mse": 0.060598827401918375,
+          "normalized_spatial": 0.2003665920013729,
+          "normalized_pointer": 0.20248131111437506,
+          "state_loss": 0.402847903115748
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.40766673734962067,
+          "pointer_mse": 0.12889803392781188,
+          "normalized_spatial": 0.1966040145780943,
+          "normalized_pointer": 0.43069221020838305,
+          "state_loss": 0.6272962247864773
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.41903594139344846,
+          "pointer_mse": 0.12840318373551857,
+          "normalized_spatial": 0.20208700093137405,
+          "normalized_pointer": 0.4290387472613825,
+          "state_loss": 0.6311257481927566
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4189011354052759,
+          "pointer_mse": 0.12971964165421265,
+          "normalized_spatial": 0.2020219885179596,
+          "normalized_pointer": 0.433437481310082,
+          "state_loss": 0.6354594698280416
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4176154574137985,
+          "pointer_mse": 0.1272230621817457,
+          "normalized_spatial": 0.20140194908029907,
+          "normalized_pointer": 0.4250955594188617,
+          "state_loss": 0.6264975084991607
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4179157266309824,
+          "pointer_mse": 0.1606563657516658,
+          "normalized_spatial": 0.20154675886766701,
+          "normalized_pointer": 0.5368076078521294,
+          "state_loss": 0.7383543667197965
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4156440663937148,
+          "pointer_mse": 0.16393399559654961,
+          "normalized_spatial": 0.20045121321361672,
+          "normalized_pointer": 0.5477592849190469,
+          "state_loss": 0.7482104981326636
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44005746860495176,
+          "pointer_mse": 0.12870949573958554,
+          "normalized_spatial": 0.21222497949007052,
+          "normalized_pointer": 0.43006223994024567,
+          "state_loss": 0.6422872194303162
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40582193797375976,
+          "pointer_mse": 0.12659847645574257,
+          "normalized_spatial": 0.19571432962183954,
+          "normalized_pointer": 0.42300860588978345,
+          "state_loss": 0.618722935511623
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4187219792081306,
+          "pointer_mse": 0.16292689170472735,
+          "normalized_spatial": 0.20193558748405552,
+          "normalized_pointer": 0.5443942079829526,
+          "state_loss": 0.7463297954670081
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.416854535855976,
+          "pointer_mse": 0.1582222363971943,
+          "normalized_spatial": 0.20103498209638587,
+          "normalized_pointer": 0.528674353064104,
+          "state_loss": 0.72970933516049
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4187410972337652,
+          "pointer_mse": 0.16254957747181029,
+          "normalized_spatial": 0.20194480746755233,
+          "normalized_pointer": 0.5431334726872603,
+          "state_loss": 0.7450782801548126
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6308579643518938,
+      "lr": 0.00015,
+      "seconds": 357.39552844385616
+    },
+    {
+      "epoch": 21,
+      "step": 106281,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41798423299766585,
+          "pointer_mse": 0.1284019303921091,
+          "normalized_spatial": 0.20157979719402566,
+          "normalized_pointer": 0.4290345594143943,
+          "state_loss": 0.6306143566084199
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4187450797780814,
+          "pointer_mse": 0.14676928269927147,
+          "normalized_spatial": 0.2019467281152998,
+          "normalized_pointer": 0.4904061359993258,
+          "state_loss": 0.6923528641146256
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4151763122240944,
+          "pointer_mse": 0.06061683695894729,
+          "normalized_spatial": 0.2002256310427953,
+          "normalized_pointer": 0.20254148717513643,
+          "state_loss": 0.40276711821793176
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.40742047967195427,
+          "pointer_mse": 0.12884136375280503,
+          "normalized_spatial": 0.19648525274737771,
+          "normalized_pointer": 0.43050285586229375,
+          "state_loss": 0.6269881086096715
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.41877837412141355,
+          "pointer_mse": 0.1283688955329908,
+          "normalized_spatial": 0.20196278486205427,
+          "normalized_pointer": 0.4289241787045105,
+          "state_loss": 0.6308869635665648
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41864695029253157,
+          "pointer_mse": 0.12972076283417924,
+          "normalized_spatial": 0.2018994035507964,
+          "normalized_pointer": 0.43344122755401715,
+          "state_loss": 0.6353406311048135
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41735622523366606,
+          "pointer_mse": 0.1271521712271508,
+          "normalized_spatial": 0.20127693008156197,
+          "normalized_pointer": 0.4248586886071986,
+          "state_loss": 0.6261356186887606
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4177686092352458,
+          "pointer_mse": 0.16119220274476417,
+          "normalized_spatial": 0.20147580907469606,
+          "normalized_pointer": 0.5385980216531514,
+          "state_loss": 0.7400738307278475
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.41544457651072864,
+          "pointer_mse": 0.1643974594566919,
+          "normalized_spatial": 0.20035500592401104,
+          "normalized_pointer": 0.549307875445945,
+          "state_loss": 0.749662881369956
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.44042082283705447,
+          "pointer_mse": 0.12995074950649227,
+          "normalized_spatial": 0.21240021306740323,
+          "normalized_pointer": 0.43420969131718395,
+          "state_loss": 0.6466099043845872
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.4053092148123669,
+          "pointer_mse": 0.12592470414247833,
+          "normalized_spatial": 0.19546706041230735,
+          "normalized_pointer": 0.4207573032288018,
+          "state_loss": 0.6162243636411091
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4185992355301044,
+          "pointer_mse": 0.1635433693182499,
+          "normalized_spatial": 0.20187639231885535,
+          "normalized_pointer": 0.546454069548108,
+          "state_loss": 0.7483304618669634
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4166941421658767,
+          "pointer_mse": 0.1588445319982321,
+          "normalized_spatial": 0.20095762959126973,
+          "normalized_pointer": 0.5307536545060797,
+          "state_loss": 0.7317112840973494
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.41860430584475516,
+          "pointer_mse": 0.1630181688809558,
+          "normalized_spatial": 0.20187883756180547,
+          "normalized_pointer": 0.5446991961008739,
+          "state_loss": 0.7465780336626794
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6306143320411026,
+      "lr": 0.00015,
+      "seconds": 356.39329798705876
+    },
+    {
+      "epoch": 22,
+      "step": 111342,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4177624660163205,
+          "pointer_mse": 0.1284297848602898,
+          "normalized_spatial": 0.20147284640594612,
+          "normalized_pointer": 0.4291276306746716,
+          "state_loss": 0.6306004770806177
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4185222671798584,
+          "pointer_mse": 0.14679811316725447,
+          "normalized_spatial": 0.20183927306121807,
+          "normalized_pointer": 0.49050246840718775,
+          "state_loss": 0.6923417414684059
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4149584041134541,
+          "pointer_mse": 0.060641089479678854,
+          "normalized_spatial": 0.2001205412588224,
+          "normalized_pointer": 0.20262252310282833,
+          "state_loss": 0.40274306436165075
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4071888280849831,
+          "pointer_mse": 0.12876056315231924,
+          "normalized_spatial": 0.19637353494504237,
+          "normalized_pointer": 0.43023287355031464,
+          "state_loss": 0.626606408495357
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4185573502255585,
+          "pointer_mse": 0.12840491825876624,
+          "normalized_spatial": 0.2018561924392206,
+          "normalized_pointer": 0.42904454289401117,
+          "state_loss": 0.6309007353332318
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41841801933280653,
+          "pointer_mse": 0.12972865310354467,
+          "normalized_spatial": 0.2017889978158675,
+          "normalized_pointer": 0.433467591629935,
+          "state_loss": 0.6352565894458024
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4171412470204402,
+          "pointer_mse": 0.12719894427789324,
+          "normalized_spatial": 0.20117325328898916,
+          "normalized_pointer": 0.42501497329198856,
+          "state_loss": 0.6261882265809777
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4180008549691916,
+          "pointer_mse": 0.1618009243204998,
+          "normalized_spatial": 0.20158781341421916,
+          "normalized_pointer": 0.5406319676557874,
+          "state_loss": 0.7422197810700065
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4158809446233452,
+          "pointer_mse": 0.16516087425098033,
+          "normalized_spatial": 0.20056545165066522,
+          "normalized_pointer": 0.5518587041516955,
+          "state_loss": 0.7524241558023607
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.43866349945961025,
+          "pointer_mse": 0.12905168515802665,
+          "normalized_spatial": 0.21155271485559507,
+          "normalized_pointer": 0.43120561127375145,
+          "state_loss": 0.6427583261293466
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40573511742243246,
+          "pointer_mse": 0.12689191387856708,
+          "normalized_spatial": 0.19567245897757307,
+          "normalized_pointer": 0.42398908021001175,
+          "state_loss": 0.6196615391875848
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4188185708056422,
+          "pointer_mse": 0.16412819168329532,
+          "normalized_spatial": 0.20198217037666225,
+          "normalized_pointer": 0.5484081601521724,
+          "state_loss": 0.7503903305288346
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41693529839656884,
+          "pointer_mse": 0.15951248047900957,
+          "normalized_spatial": 0.20107393116495917,
+          "normalized_pointer": 0.5329854977602018,
+          "state_loss": 0.734059428925161
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4188296211923426,
+          "pointer_mse": 0.1635808250861033,
+          "normalized_spatial": 0.20198749960808807,
+          "normalized_pointer": 0.5465792220190206,
+          "state_loss": 0.7485667216271087
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6306004529288546,
+      "lr": 7.5e-05,
+      "seconds": 357.1353938570246
+    },
+    {
+      "epoch": 23,
+      "step": 116403,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41681941005189976,
+          "pointer_mse": 0.1278096350920022,
+          "normalized_spatial": 0.20101804209745056,
+          "normalized_pointer": 0.4270554991903885,
+          "state_loss": 0.6280735412878391
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4175848739640899,
+          "pointer_mse": 0.14600932320192742,
+          "normalized_spatial": 0.20138719970675084,
+          "normalized_pointer": 0.4878668526169022,
+          "state_loss": 0.689254052323653
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4139944496580551,
+          "pointer_mse": 0.06064330984518829,
+          "normalized_spatial": 0.19965565830802293,
+          "normalized_pointer": 0.2026299420998416,
+          "state_loss": 0.40228560040786454
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4062643673068916,
+          "pointer_mse": 0.12865834092046666,
+          "normalized_spatial": 0.19592769847215666,
+          "normalized_pointer": 0.4298913142756893,
+          "state_loss": 0.6258190127478459
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4176128963486996,
+          "pointer_mse": 0.127745832750205,
+          "normalized_spatial": 0.20140071396437248,
+          "normalized_pointer": 0.42684231384715443,
+          "state_loss": 0.628243027811527
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41748168817742054,
+          "pointer_mse": 0.12914526662043335,
+          "normalized_spatial": 0.20133743665755413,
+          "normalized_pointer": 0.43151829879620857,
+          "state_loss": 0.6328557354537627
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41619181845594094,
+          "pointer_mse": 0.12654395668554444,
+          "normalized_spatial": 0.20071537568889547,
+          "normalized_pointer": 0.42282643677819065,
+          "state_loss": 0.6235418124670862
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4170475422955152,
+          "pointer_mse": 0.1613772418450255,
+          "normalized_spatial": 0.20112806263834898,
+          "normalized_pointer": 0.5392163002772549,
+          "state_loss": 0.7403443629156039
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.414813888575186,
+          "pointer_mse": 0.1647322799856915,
+          "normalized_spatial": 0.20005084625457176,
+          "normalized_pointer": 0.5504266248113444,
+          "state_loss": 0.7504774710659161
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4388188369298811,
+          "pointer_mse": 0.1286758776160127,
+          "normalized_spatial": 0.21162762891522183,
+          "normalized_pointer": 0.4299499103452671,
+          "state_loss": 0.6415775392604889
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40481127936299105,
+          "pointer_mse": 0.12789950723282428,
+          "normalized_spatial": 0.19522692282103735,
+          "normalized_pointer": 0.4273557926067218,
+          "state_loss": 0.6225827154277591
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4178632931576835,
+          "pointer_mse": 0.16360909081917224,
+          "normalized_spatial": 0.2015214719595031,
+          "normalized_pointer": 0.5466736674552903,
+          "state_loss": 0.7481951394147934
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41596892315681194,
+          "pointer_mse": 0.15903992020637214,
+          "normalized_spatial": 0.20060788075093647,
+          "normalized_pointer": 0.5314065130226,
+          "state_loss": 0.7320143937735365
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.41788646829228443,
+          "pointer_mse": 0.1631951586750892,
+          "normalized_spatial": 0.20153264855078096,
+          "normalized_pointer": 0.5452905792530974,
+          "state_loss": 0.7468232278038784
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6280735172962496,
+      "lr": 7.5e-05,
+      "seconds": 356.5673377721105
+    },
+    {
+      "epoch": 24,
+      "step": 121464,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.4166850655892398,
+          "pointer_mse": 0.12781985085815994,
+          "normalized_spatial": 0.20095325226233424,
+          "normalized_pointer": 0.4270896335427241,
+          "state_loss": 0.6280428858050584
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.41745888921340896,
+          "pointer_mse": 0.1460266902397857,
+          "normalized_spatial": 0.2013264414807535,
+          "normalized_pointer": 0.4879248818023912,
+          "state_loss": 0.6892513232831446
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4138292535055002,
+          "pointer_mse": 0.06062713369528312,
+          "normalized_spatial": 0.19957598973609994,
+          "normalized_pointer": 0.20257589207640045,
+          "state_loss": 0.4021518818125004
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.40612732848710886,
+          "pointer_mse": 0.12867235748898984,
+          "normalized_spatial": 0.19586160923883464,
+          "normalized_pointer": 0.4299381484025788,
+          "state_loss": 0.6257997576414135
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.41747875443713367,
+          "pointer_mse": 0.12775576278709888,
+          "normalized_spatial": 0.20133602181286536,
+          "normalized_pointer": 0.42687549348075277,
+          "state_loss": 0.6282115152936181
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41735194206868736,
+          "pointer_mse": 0.12913878500284304,
+          "normalized_spatial": 0.20127486445453685,
+          "normalized_pointer": 0.4314966415053979,
+          "state_loss": 0.6327715059599348
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41605311647614657,
+          "pointer_mse": 0.12656999531721894,
+          "normalized_spatial": 0.2006484843691994,
+          "normalized_pointer": 0.4229134407105623,
+          "state_loss": 0.6235619250797617
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4162670420039268,
+          "pointer_mse": 0.16121005105570152,
+          "normalized_spatial": 0.20075165348683643,
+          "normalized_pointer": 0.5386576589358302,
+          "state_loss": 0.7394093124226666
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4140452566728227,
+          "pointer_mse": 0.16463970735071565,
+          "normalized_spatial": 0.19968016082970763,
+          "normalized_pointer": 0.550117308124754,
+          "state_loss": 0.7497974689544616
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.43792265612957954,
+          "pointer_mse": 0.1277813879582025,
+          "normalized_spatial": 0.21119543092852175,
+          "normalized_pointer": 0.42696111590060887,
+          "state_loss": 0.6381565468291306
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40408873207428875,
+          "pointer_mse": 0.1287188536855353,
+          "normalized_spatial": 0.1948784624619584,
+          "normalized_pointer": 0.4300935080232512,
+          "state_loss": 0.6249719704852096
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4170789293325693,
+          "pointer_mse": 0.16337613088037928,
+          "normalized_spatial": 0.20114319955516163,
+          "normalized_pointer": 0.5458952689966688,
+          "state_loss": 0.7470384685518305
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4152139162435299,
+          "pointer_mse": 0.15905993762931056,
+          "normalized_spatial": 0.20024376620200243,
+          "normalized_pointer": 0.5314733980468731,
+          "state_loss": 0.7317171642488756
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4170861398175688,
+          "pointer_mse": 0.16288236149845003,
+          "normalized_spatial": 0.20114667693059624,
+          "normalized_pointer": 0.544245417405019,
+          "state_loss": 0.7453920943356152
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6280428610196326,
+      "lr": 7.5e-05,
+      "seconds": 359.4737312949728
+    },
+    {
+      "epoch": 25,
+      "step": 126525,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41656595994635537,
+          "pointer_mse": 0.12782546144919674,
+          "normalized_spatial": 0.20089581159964437,
+          "normalized_pointer": 0.42710838043730875,
+          "state_loss": 0.6280041920369531
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.4173452487375369,
+          "pointer_mse": 0.14605439669515757,
+          "normalized_spatial": 0.2012716364850841,
+          "normalized_pointer": 0.48801745850148837,
+          "state_loss": 0.6892890949865724
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.41368997855076484,
+          "pointer_mse": 0.06055119904216107,
+          "normalized_spatial": 0.19950882208977888,
+          "normalized_pointer": 0.20232216855100627,
+          "state_loss": 0.40183099064078515
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.40602039799720674,
+          "pointer_mse": 0.12891448318789325,
+          "normalized_spatial": 0.19581004024467968,
+          "normalized_pointer": 0.4307471727858938,
+          "state_loss": 0.6265572130305734
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4173587335144833,
+          "pointer_mse": 0.12774359310934738,
+          "normalized_spatial": 0.20127813974139727,
+          "normalized_pointer": 0.4268348304446412,
+          "state_loss": 0.6281129701860385
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.4172355280434565,
+          "pointer_mse": 0.1291672633825584,
+          "normalized_spatial": 0.20121872186889844,
+          "normalized_pointer": 0.4315917974665015,
+          "state_loss": 0.6328105193353999
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.4159314601879158,
+          "pointer_mse": 0.1265539358100903,
+          "normalized_spatial": 0.20058981361568065,
+          "normalized_pointer": 0.4228597804303445,
+          "state_loss": 0.6234495940460252
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4164161897976609,
+          "pointer_mse": 0.16063925514905192,
+          "normalized_spatial": 0.2008235824727631,
+          "normalized_pointer": 0.5367504355040865,
+          "state_loss": 0.7375740179768496
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4141906202990005,
+          "pointer_mse": 0.16384677091125682,
+          "normalized_spatial": 0.19975026483835445,
+          "normalized_pointer": 0.5474678375528713,
+          "state_loss": 0.7472181023912258
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.43810868798733205,
+          "pointer_mse": 0.1293757830773632,
+          "normalized_spatial": 0.21128514786326935,
+          "normalized_pointer": 0.4322885327501269,
+          "state_loss": 0.6435736806133963
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.40401565177100046,
+          "pointer_mse": 0.12746917299863672,
+          "normalized_spatial": 0.19484321827915735,
+          "normalized_pointer": 0.4259178994379682,
+          "state_loss": 0.6207611177171255
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.41724289233277156,
+          "pointer_mse": 0.1628505939590796,
+          "normalized_spatial": 0.20122227341900348,
+          "normalized_pointer": 0.5441392712418278,
+          "state_loss": 0.7453615446608313
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.4153229207897625,
+          "pointer_mse": 0.1584132503846339,
+          "normalized_spatial": 0.20029633544406503,
+          "normalized_pointer": 0.5293125958202128,
+          "state_loss": 0.7296089312642778
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4172665101371374,
+          "pointer_mse": 0.1623705921880437,
+          "normalized_spatial": 0.20123366349508384,
+          "normalized_pointer": 0.5425354219248772,
+          "state_loss": 0.7437690854199611
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.6280041676641028,
+      "lr": 7.5e-05,
+      "seconds": 357.70639118296094
+    },
+    {
+      "epoch": 26,
+      "step": 131586,
+      "train": {
+        "all": {
+          "records": 323857,
+          "spatial_mse": 0.41645330794399066,
+          "pointer_mse": 0.12783545108919264,
+          "normalized_spatial": 0.20084148331164334,
+          "normalized_pointer": 0.4271417592251608,
+          "state_loss": 0.6279832425368042
+        },
+        "present": {
+          "records": 254812,
+          "spatial_mse": 0.41723541022073357,
+          "pointer_mse": 0.1460412668720832,
+          "normalized_spatial": 0.20121866504694508,
+          "normalized_pointer": 0.4879735872930049,
+          "state_loss": 0.68919225233995
+        },
+        "absent": {
+          "records": 69045,
+          "spatial_mse": 0.4135669433217674,
+          "pointer_mse": 0.060646511538610975,
+          "normalized_spatial": 0.19944948631930937,
+          "normalized_pointer": 0.20264064004747204,
+          "state_loss": 0.40209012636678143
+        },
+        "conditioning": {
+          "records": 22644,
+          "spatial_mse": 0.4059016738765401,
+          "pointer_mse": 0.12864447563720152,
+          "normalized_spatial": 0.19575278357737816,
+          "normalized_pointer": 0.4298449856443467,
+          "state_loss": 0.6255977692217248
+        },
+        "nonconditioning": {
+          "records": 301213,
+          "spatial_mse": 0.4172465379899162,
+          "pointer_mse": 0.12777463182885157,
+          "normalized_spatial": 0.2012240315973505,
+          "normalized_pointer": 0.42693854137255793,
+          "state_loss": 0.6281625729699084
+        },
+        "spatial_used": {
+          "records": 157574,
+          "spatial_mse": 0.41711410667787874,
+          "pointer_mse": 0.12912193159440447,
+          "normalized_spatial": 0.2011601644107076,
+          "normalized_pointer": 0.4314403285306475,
+          "state_loss": 0.6326004929413551
+        },
+        "spatial_unused": {
+          "records": 166283,
+          "spatial_mse": 0.41582711825716956,
+          "pointer_mse": 0.1266163494424323,
+          "normalized_spatial": 0.20053949299691515,
+          "normalized_pointer": 0.423068325622551,
+          "state_loss": 0.6236078186194661
+        },
+        "presence_disagreements": 10488,
+        "usage_unsupported_records": 0
+      },
+      "validation": {
+        "all": {
+          "records": 11424,
+          "spatial_mse": 0.4169401838091992,
+          "pointer_mse": 0.16158107479467482,
+          "normalized_spatial": 0.2010762872358573,
+          "normalized_pointer": 0.5398973755498763,
+          "state_loss": 0.7409736627857335
+        },
+        "present": {
+          "records": 10361,
+          "spatial_mse": 0.4147874480703947,
+          "pointer_mse": 0.16500805230032276,
+          "normalized_spatial": 0.20003809488460902,
+          "normalized_pointer": 0.551348073991627,
+          "state_loss": 0.751386168876236
+        },
+        "absent": {
+          "records": 1063,
+          "spatial_mse": 0.4379227755211034,
+          "pointer_mse": 0.12817852170340654,
+          "normalized_spatial": 0.21119548850705527,
+          "normalized_pointer": 0.428288074933716,
+          "state_loss": 0.6394835634407713
+        },
+        "conditioning": {
+          "records": 714,
+          "spatial_mse": 0.404688883478902,
+          "pointer_mse": 0.12811682332588845,
+          "normalized_spatial": 0.19516789538520535,
+          "normalized_pointer": 0.42808191965135983,
+          "state_loss": 0.6232498150365652
+        },
+        "nonconditioning": {
+          "records": 10710,
+          "spatial_mse": 0.4177569371645524,
+          "pointer_mse": 0.16381202489259392,
+          "normalized_spatial": 0.20147018002590078,
+          "normalized_pointer": 0.5473517392764441,
+          "state_loss": 0.7488219193023449
+        },
+        "spatial_used": {
+          "records": 4998,
+          "spatial_mse": 0.41585769366865016,
+          "pointer_mse": 0.15939093377234703,
+          "normalized_spatial": 0.20055423849389523,
+          "normalized_pointer": 0.5325793688368905,
+          "state_loss": 0.7331336073307857
+        },
+        "spatial_unused": {
+          "records": 6426,
+          "spatial_mse": 0.4177821205851819,
+          "pointer_mse": 0.16328451781204087,
+          "normalized_spatial": 0.20148232514627226,
+          "normalized_pointer": 0.5455891585488652,
+          "state_loss": 0.7470714836951375
+        },
+        "presence_disagreements": 654,
+        "usage_unsupported_records": 0
+      },
+      "training_objective": 0.627983217514978,
+      "lr": 7.5e-05,
+      "seconds": 356.4797785959672
+    }
+  ],
+  "selected_epoch": 25,
+  "selected_validation_loss": 0.7375740179768496,
+  "preflight_summary": {
+    "schema_version": "cmmt.state_training_preflight.v2",
+    "data_identity": {
+      "index_sha256": "9d9f990fd98ad6eb6754b6aadf522d94887d82c24abe33595faa263646b84d92",
+      "content_sha256": "30a0f9278cf1b24fc89d5cad9ec883a9ae74b551a405cc9af186df70d792cec4",
+      "official": true,
+      "cases": 23358,
+      "records": 335281,
+      "model_direction": [
+        "sam2.1-tiny",
+        "sam2.1-large"
+      ]
+    },
+    "files": "<omitted list of 23358 items>",
+    "official": true,
+    "full_data_ready": true,
+    "sample_data_ready": false,
+    "checked_cases": 23358,
+    "checked_records": 335281,
+    "expected_cases": 23358,
+    "missing": [],
+    "invalid": [],
+    "normalization": {
+      "scope": "train_only",
+      "scales": {
+        "spatial": 1.439979959437578,
+        "pointer": 0.5470658914066888
+      },
+      "sums": {
+        "spatial": [
+          176037870523.89935,
+          84897169408
+        ],
+        "pointer": [
+          24812614.608729217,
+          82907392
+        ]
+      }
+    },
+    "source_spec": {
+      "feature_channels": 64,
+      "height": 64,
+      "width": 64,
+      "pointer_dim": 256,
+      "positional_policy": "regenerate_at_target"
+    },
+    "memory": {
+      "worker_cache_ceiling_bytes": 134217728,
+      "queued_tensor_bytes": 134479872,
+      "observed_peak_case_bytes": 16810688,
+      "note": "per process; excludes model, activations, optimizer and Python overhead",
+      "model_parameters_fp32_bytes": 742656,
+      "optimizer_and_gradient_estimate_bytes": 2227968
+    },
+    "historical_comparison_data_match": false,
+    "selective_handoff_verified": false,
+    "cuda_training_executed": false,
+    "receipt_digest": "2230ce9082b2e951a9bc9b70970708931674943c4ea1c27e03a8c01fc9424852",
+    "planned_world_size": 2,
+    "ridge_initialization_ready": true,
+    "model_configuration": {
+      "name": "transformer",
+      "options": {}
+    },
+    "model_parameters": 185664,
+    "checkpoint_ready": true,
+    "launch_ready": true
+  },
+  "cuda_training_executed": true,
+  "hardware_validation": "CUDA run",
+  "historical_comparison_eligible": false,
+  "inference_record_skipping_enabled": false
+}

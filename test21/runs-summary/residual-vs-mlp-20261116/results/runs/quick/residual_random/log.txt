@@ -1,0 +1,5 @@
+command: quick_check.py --out runs/quick/residual_random --updates 16000 --eval-every 1000 --seeds 0 1 2 --models residual_random | torch 2.8.0+cu128 | NVIDIA GeForce RTX 4080 SUPER
+20841 common cases; fit records 2249, held-out records 543 (5s)
+ridge: error 0.1603 R2 0.7902
+residual_random  seed 0: error 1.5033 -> 0.1656 0.1552 0.1516 0.1499 0.1486 0.1479 0.1476 0.1468 | final 0.1472 R2 0.8074 std 0.892 | 141s
+residual_random  seed 1: error 1.6286 -> 0.1660 0.1553 0.1521 0.1501 0.1490 0.1482 0.1474 0.1469 | final 0.1466 R2 0.8081 std 0.897 | 150s

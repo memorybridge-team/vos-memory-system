@@ -1,0 +1,18 @@
+command: design_check.py --out smoke --fit-cases 8 --held-cases 4 --updates 20 --seeds 0 --commit 3643942 | commit: 3643942 | torch 2.11.0+cu128 | NVIDIA GeForce RTX 4080 SUPER
+dataset MOSEv2/train: 20841 cases common to the three sizes; fit 8 held-out 4 (one case per video)
+small: fit records 123 held-out records 63 shapes ["((64, 64, 64), 'torch.bfloat16', (256,), 'torch.float32')"] spatial rms 1.011 pointer rms 0.758 (0s)
+base_plus: fit records 123 held-out records 63 shapes ["((64, 64, 64), 'torch.bfloat16', (256,), 'torch.float32')"] spatial rms 0.813 pointer rms 0.627 (0s)
+large: fit records 123 held-out records 63 shapes ["((64, 64, 64), 'torch.bfloat16', (256,), 'torch.float32')"] spatial rms 1.448 pointer rms 0.521 (0s)
+[small->base_plus] identity: R2 -2.648 | ridge: spatial R2 0.7692 mse/scale 0.1612 pointer R2 0.3370 energy 0.876 std-ratio median 0.908
+[small->base_plus] residual_mlp          seed 0: held-out spatial mse/scale ridge 0.1612 -> 0.1612 (stitch only 0.1616) R2 0.7692 | branch/Z: attn 0.000 ffn 0.014 | corr/resid 0.032 cos 0.048 | energy 0.875 std-ratio 0.909 | stitch drift 0.001 | train 0.0520->0.0520 | 0s
+[small->base_plus] transformer           seed 0: held-out spatial mse/scale ridge 0.1612 -> 0.1605 (stitch only 0.1613) R2 0.7703 | branch/Z: attn 0.026 ffn 0.014 | corr/resid 0.066 cos 0.072 | energy 0.875 std-ratio 0.908 | stitch drift 0.001 | train 0.0519->0.0519 | 0s
+[small->base_plus] residual_mlp_matched  seed 0: held-out spatial mse/scale ridge 0.1612 -> 0.1605 (stitch only 0.1615) R2 0.7702 | branch/Z: attn 0.000 ffn 0.026 | corr/resid 0.059 cos 0.081 | energy 0.877 std-ratio 0.908 | stitch drift 0.000 | train 0.0519->0.0519 | 0s
+[base_plus->large] identity: R2 -0.754 | ridge: spatial R2 0.6925 mse/scale 0.2278 pointer R2 -1.6098 energy 0.751 std-ratio median 0.815
+[base_plus->large] residual_mlp          seed 0: held-out spatial mse/scale ridge 0.2278 -> 0.2273 (stitch only 0.2279) R2 0.6931 | branch/Z: attn 0.000 ffn 0.012 | corr/resid 0.021 cos 0.069 | energy 0.751 std-ratio 0.816 | stitch drift 0.000 | train 0.0744->0.0744 | 0s
+[base_plus->large] transformer           seed 0: held-out spatial mse/scale ridge 0.2278 -> 0.2274 (stitch only 0.2279) R2 0.6930 | branch/Z: attn 0.023 ffn 0.012 | corr/resid 0.048 cos 0.048 | energy 0.751 std-ratio 0.816 | stitch drift 0.000 | train 0.0743->0.0743 | 0s
+[base_plus->large] residual_mlp_matched  seed 0: held-out spatial mse/scale ridge 0.2278 -> 0.2265 (stitch only 0.2279) R2 0.6942 | branch/Z: attn 0.000 ffn 0.024 | corr/resid 0.043 cos 0.094 | energy 0.751 std-ratio 0.816 | stitch drift 0.000 | train 0.0742->0.0742 | 0s
+[small->large] identity: R2 -1.095 | ridge: spatial R2 0.6677 mse/scale 0.2461 pointer R2 0.1406 energy 0.759 std-ratio median 0.824
+[small->large] residual_mlp          seed 0: held-out spatial mse/scale ridge 0.2461 -> 0.2458 (stitch only 0.2462) R2 0.6682 | branch/Z: attn 0.000 ffn 0.011 | corr/resid 0.019 cos 0.054 | energy 0.758 std-ratio 0.824 | stitch drift 0.000 | train 0.0741->0.0741 | 0s
+[small->large] transformer           seed 0: held-out spatial mse/scale ridge 0.2461 -> 0.2462 (stitch only 0.2461) R2 0.6677 | branch/Z: attn 0.021 ffn 0.011 | corr/resid 0.041 cos 0.020 | energy 0.757 std-ratio 0.824 | stitch drift 0.000 | train 0.0741->0.0741 | 0s
+[small->large] residual_mlp_matched  seed 0: held-out spatial mse/scale ridge 0.2461 -> 0.2450 (stitch only 0.2463) R2 0.6692 | branch/Z: attn 0.000 ffn 0.023 | corr/resid 0.041 cos 0.080 | energy 0.760 std-ratio 0.824 | stitch drift 0.000 | train 0.0740->0.0740 | 0s
+peak GPU MiB 844 | total seconds 3

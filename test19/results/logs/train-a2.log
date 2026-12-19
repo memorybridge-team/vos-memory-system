@@ -1,0 +1,38 @@
+test19 {"arm": "a2", "parent_sha256": "7362501a6c110c1cb8f6da08d8f7418abf423cc15c94409cae8c51720f7214ec", "train_cases": 22644, "train_records": 323857, "cond_weight": 1.0, "smoke_steps": 0, "read_match": {"train": 22644, "validation": 714, "scale": {"feature": 0.038375428557628766, "mask": 21.18827564222738, "score": 2.0183801874518394}, "normalization_samples": 64, "logit_clamp": 32.0, "read": "frame switch+1, conditioning record only, frozen Large; mean of three MSE terms (memory-conditioned feature, low-res mask logits clamped, object score logit), each divided by its parent-model mean"}}
+/home/polar/vos-memory-system/test19/test19_objective.py:96: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  print('step', step, 'read-matching loss', float(loss), flush=True)
+step 0 read-matching loss 1.432328224182129
+step 500 read-matching loss 0.44090330600738525
+step 1000 read-matching loss 0.3959336280822754
+step 1500 read-matching loss 0.4623260200023651
+step 2000 read-matching loss 0.7488695979118347
+step 2500 read-matching loss 0.6913933753967285
+step 3000 read-matching loss 0.1911119669675827
+step 3500 read-matching loss 0.3399828374385834
+step 4000 read-matching loss 0.34125587344169617
+step 4500 read-matching loss 0.15061762928962708
+step 5000 read-matching loss 0.9524401426315308
+epoch=1 step=5061 validation=1.65102761
+step 5500 read-matching loss 0.5368878245353699
+step 6000 read-matching loss 0.4999329745769501
+step 6500 read-matching loss 1.5290076732635498
+step 7000 read-matching loss 0.24163560569286346
+step 7500 read-matching loss 0.2063298225402832
+step 8000 read-matching loss 0.21141527593135834
+step 8500 read-matching loss 0.24037951231002808
+step 9000 read-matching loss 0.2788269519805908
+step 9500 read-matching loss 0.24742114543914795
+step 10000 read-matching loss 0.3850180506706238
+epoch=2 step=10122 validation=1.60366958
+step 10500 read-matching loss 2.5533294677734375
+step 11000 read-matching loss 0.2571403384208679
+step 11500 read-matching loss 0.2513082027435303
+step 12000 read-matching loss 0.20115803182125092
+step 12500 read-matching loss 0.3019942045211792
+step 13000 read-matching loss 0.21298788487911224
+step 13500 read-matching loss 0.6300209760665894
+step 14000 read-matching loss 7.010099411010742
+step 14500 read-matching loss 0.32460901141166687
+step 15000 read-matching loss 0.38251444697380066
+epoch=3 step=15183 validation=1.56279534

@@ -1,0 +1,41 @@
+2026-12-14T05:15:16+09:00 base_plus-to-small eval
+## pumavos/25  videos=24 cases=26
+  Source alone       J=68.11 F=74.93 JF=71.52
+  Target alone       J=72.81 F=79.78 JF=76.29
+  Transformer        J=62.45 F=68.04 JF=65.24
+  Ridge              J=60.42 F=66.39 JF=63.40
+  Direct copy        J=15.63 F=20.18 JF=17.91
+  Last-mask restart  J=69.72 F=76.70 JF=73.21
+  transformer-base: -11.05 [-20.85, -2.36]
+  transformer-ridge: +1.84 [-1.49, +5.72]
+  transformer-small: -6.28 [-11.20, -2.31]
+## pumavos/50  videos=24 cases=26
+  Source alone       J=66.11 F=72.89 JF=69.50
+  Target alone       J=69.44 F=76.42 JF=72.93
+  Transformer        J=62.24 F=67.62 JF=64.93
+  Ridge              J=60.29 F=65.72 JF=63.00
+  Direct copy        J=12.58 F=17.09 JF=14.83
+  Last-mask restart  J=68.19 F=76.21 JF=72.20
+  transformer-base: -8.00 [-16.23, -1.12]
+  transformer-ridge: +1.92 [+0.31, +3.97]
+  transformer-small: -4.57 [-8.42, -1.22]
+## pumavos/75  videos=24 cases=26
+  Source alone       J=64.59 F=70.53 JF=67.56
+  Target alone       J=66.15 F=72.15 JF=69.15
+  Transformer        J=61.52 F=66.44 JF=63.98
+  Ridge              J=60.36 F=64.81 JF=62.59
+  Direct copy        J=14.79 F=17.08 JF=15.94
+  Last-mask restart  J=64.91 F=72.45 JF=68.68
+  transformer-base: -5.17 [-14.63, +6.06]
+  transformer-ridge: +1.39 [-0.03, +4.35]
+  transformer-small: -3.58 [-6.87, -0.32]
+## vost/50  videos=70 cases=113
+  Source alone       J=34.26 F=42.14 JF=38.20
+  Target alone       J=36.76 F=45.18 JF=40.97
+  Transformer        J=35.29 F=44.03 JF=39.66
+  Ridge              J=34.31 F=43.02 JF=38.67
+  Direct copy        J=1.88 F=9.19 JF=5.54
+  Last-mask restart  J=38.31 F=46.51 JF=42.41
+  transformer-base: -1.31 [-5.60, +3.09]
+  transformer-ridge: +0.99 [-0.56, +2.66]
+  transformer-small: +1.46 [-1.23, +4.55]
